@@ -3,6 +3,11 @@
 A gentle **tap-and-swipe sensory play world** made for toddlers aged **1–2 years (12–24 months)**.
 No scores, no timers, no levels, no failing — every touch makes something lovely happen.
 
+The repository opens on a toddler-friendly **main menu** with two giant choices:
+**Toddler Sensory World** (Phoebi Chubi, on this page) and **My First Alphabet World**
+(Gugu Gaga, at `/gugu-gaga/`). Grown-ups can return to that menu from either game's
+Parent Corner (hold ⚙ for 2 seconds).
+
 ![Phoebi Chubi](assets/phoebi/senang.png)
 
 ## How children play
@@ -73,7 +78,7 @@ Parent Corner — toddlers can't trigger it by accident. There you can:
 ## Project structure
 
 ```
-index.html          start screen, dock navigation, Parent Corner
+index.html          main world menu, start screen, dock navigation, Parent Corner
 css/style.css       all styling & animation
 js/audio.js         central Audio Manager (music / SFX / ambient / Phoebi voice)
 js/main.js          the 4 worlds, SVG art, tap & swipe engine, particles, mascot
@@ -89,6 +94,7 @@ Made with love for little explorers. 💛
 
 A second toddler game lives at the **`/gugu-gaga/`** route: alphabet A–Z and vowels AIUEO
 through tap-and-swipe play, with a mascot, recorded Indonesian voice-over clips and
-per-world music. See [`gugu-gaga/README.md`](gugu-gaga/README.md). From Phoebi Chubi it is
-reachable only through the Parent Corner (hold ⚙ for 2 seconds), so little hands can't
-wander off by accident.
+per-world music. See [`gugu-gaga/README.md`](gugu-gaga/README.md). The repo-root main menu opens both worlds with one giant tap. Inside
+Phoebi Chubi, Gugu Gaga is also reachable from the Parent Corner (hold ⚙ for 2 seconds);
+inside Gugu Gaga, grown-ups can return to the main menu from its Parent Corner — so
+little hands can't wander off by accident.
