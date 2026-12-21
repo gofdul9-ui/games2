@@ -394,7 +394,7 @@
 
   AudioManager.prototype._preloadKnownClips = function () {
     var self = this;
-    ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k', 'l', 'm', 'n', 'o', 'p', 'q', 'u'].forEach(function (l) { self._probeClip(PHRASE_DIR + l + '.mp3'); });
+    ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k', 'l', 'm', 'n', 'o', 'p', 'q', 'r', 's', 't', 'u', 'v', 'w', 'x', 'y', 'z'].forEach(function (l) { self._probeClip(PHRASE_DIR + l + '.mp3'); });
     self._probeClip(PHRASE_DIR + 'vowel-e.mp3');
   };
 

@@ -35,15 +35,15 @@ tapped (with her own voice clip), and celebrates every letter tap alongside your
 The teacher's voice is a real recorded warm Indonesian voice, one clip per letter
 (`"A… A untuk Apel!"`) stored in `assets/voice/`:
 
-| Already recorded | Spoken by device TTS (id-ID) for now |
+| Recorded clips | Status |
 |---|---|
-| a, b, c, d, e, f, g, h, i, j, k, l, m, n, o, p, q, u, vowel-e | r, s, t, v, w, x, y, z (next recording round) |
+| `a.mp3` … `z.mp3`, plus `vowel-e.mp3` | Complete — every letter has a recording |
 
 The audio manager probes each clip lazily and caches the result; a missing or failed clip
 falls back automatically to the Web Speech API (`id-ID`, rate set in the Parent Corner),
-so the game always speaks and never errors. **To complete the recordings**, just drop
-`assets/voice/<letter>.mp3` files in place (lowercase letter; the vowel-mode E clip is
-`vowel-e.mp3`) — no code change needed.
+so the game always speaks and never errors. All 26 letter recordings are now in place;
+replacement clips can simply be dropped over `assets/voice/<letter>.mp3` files
+(lowercase letter; the vowel-mode E clip is `vowel-e.mp3`) — no code change needed.
 
 Musik latar **otomatis mengecil (ducking)** saat suara guru berbicara, dan ucapan baru
 selalu menghentikan ucapan sebelumnya agar tidak pernah bertumpuk.
@@ -79,6 +79,6 @@ gugu-gaga/
   js/data.js        alphabet & vowel data + all SVG art + mascot
   js/audio.js       central audio manager (music/SFX/ambient/voice/TTS)
   js/main.js        state machine, tap & swipe engine, particles
-  assets/voice/     recorded letter clips (a–q, u, vowel-e)
+  assets/voice/     recorded letter clips (a–z + vowel-e, complete)
   assets/mascot/    Gugu Gaga expression PNGs
 ```
