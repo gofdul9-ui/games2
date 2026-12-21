@@ -1091,6 +1091,8 @@
   if (openSensoryBtn) openSensoryBtn.addEventListener('click', enterPhoebiWorld);
   var homeMainMenuBtn = document.getElementById('homeMainMenuBtn');
   if (homeMainMenuBtn) homeMainMenuBtn.addEventListener('click', function () { showWorldMenu(); });
+  var stageHomeBtn = document.getElementById('stageHomeBtn');
+  if (stageHomeBtn) stageHomeBtn.addEventListener('click', function () { showWorldMenu(); });
 
   /* first-gesture audio unlock (autoplay policy) + no accidental menus */
   document.addEventListener('pointerdown', function () { if (started) Audio.ensure(); }, { passive: true });
