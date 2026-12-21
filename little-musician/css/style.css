@@ -42,8 +42,8 @@ body{
 /* ---------------- Home screen ---------------- */
 
 .home-screen{
-  background:linear-gradient(180deg,#6ecbff 0%,#a5e3ff 42%,#d9f6ff 72%,#ffeef7 100%);
-  display:flex;align-items:center;justify-content:center;overflow:hidden;
+  background:linear-gradient(180deg,#38BDF8 0%,#7DD3FC 42%,#BAE6FD 72%,#FFEDD5 100%);
+  display:flex;align-items:center;justify-content:center;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;
 }
 .home-decor{position:absolute;inset:0;pointer-events:none}
 .home-rainbow{
@@ -63,7 +63,7 @@ body{
 .hd-star.hd-s2{font-size:21px;top:29%;left:19%;animation-delay:.7s}
 .hd-star.hd-s3{font-size:25px;bottom:26%;right:10%;animation-delay:1.2s}
 .float-note{position:absolute;font-weight:900;opacity:0;animation:floatNoteUp 7s ease-in-out infinite;text-shadow:0 2px 8px rgba(255,255,255,.8)}
-.float-note.fn1{left:12%;bottom:30%;font-size:34px;color:#ff6b9d}
+.float-note.fn1{left:12%;bottom:30%;font-size:34px;color:#F97316}
 .float-note.fn2{left:26%;bottom:22%;font-size:26px;color:#3fb8cc;animation-delay:1.6s}
 .float-note.fn3{right:14%;bottom:34%;font-size:30px;color:#9b7bff;animation-delay:3s}
 .float-note.fn4{right:28%;bottom:20%;font-size:24px;color:#f4a900;animation-delay:4.4s}
@@ -76,7 +76,7 @@ body{
 .home-inner{
   position:relative;z-index:6;text-align:center;width:min(960px,100%);
   padding:calc(14px + var(--safe-t)) 18px calc(26px + var(--safe-b));
-  display:flex;flex-direction:column;align-items:center;gap:9px;max-height:100%;overflow:hidden;
+  display:flex;flex-direction:column;align-items:center;gap:9px;margin:auto;overflow:visible;
 }
 .game-title{
   font-size:clamp(38px,9vw,76px);font-weight:900;letter-spacing:.5px;line-height:1;
@@ -84,12 +84,12 @@ body{
 }
 .game-title span{
   display:inline-block;color:#fff;
-  text-shadow:0 3px 0 #ff8fab,0 6px 0 #f4a900,0 10px 22px rgba(90,50,120,.28),2px 0 0 #ffb3c7,-2px 0 0 #ffb3c7,0 -2px 0 #ffb3c7;
+  text-shadow:0 3px 0 #2563EB,0 6px 0 #f4a900,0 10px 22px rgba(90,50,120,.28),2px 0 0 #93C5FD,-2px 0 0 #93C5FD,0 -2px 0 #93C5FD;
   animation:titleBob 2.2s ease-in-out infinite;animation-delay:var(--d,0s);
 }
 .game-title .sp{width:.35em}
 .game-subtitle{
-  background:rgba(255,255,255,.88);color:#c05a8a;padding:6px 20px;border-radius:999px;
+  background:rgba(255,255,255,.88);color:#1D4ED8;padding:6px 20px;border-radius:999px;
   font-size:clamp(14px,4vw,20px);box-shadow:0 4px 12px rgba(160,90,140,.2);letter-spacing:.4px;font-weight:700;
 }
 .home-phoebi{width:clamp(150px,34vmin,225px);cursor:pointer;touch-action:none;animation:floaty 3.1s ease-in-out infinite}
@@ -104,23 +104,23 @@ body{
   transition:transform .18s cubic-bezier(.34,1.6,.64,1);touch-action:manipulation;
 }
 .home-nav-btn:active{transform:scale(.95)}
-.home-nav-btn.nav-music{background:linear-gradient(145deg,#ffe3ef,#fff3bf)}
-.home-nav-btn.nav-instruments{background:linear-gradient(145deg,#d6f3ff,#ffe3bd)}
-.home-nav-btn.nav-dance{background:linear-gradient(145deg,#e4d7ff,#ffc7dd)}
+.home-nav-btn.nav-music{background:linear-gradient(145deg,#7DD3FC,#FDE68A)}
+.home-nav-btn.nav-instruments{background:linear-gradient(145deg,#60A5FA,#FDBA74)}
+.home-nav-btn.nav-dance{background:linear-gradient(145deg,#93C5FD,#FDBA74)}
 .nav-icon{height:52px;display:flex;align-items:center;justify-content:center}
 .nav-icon svg{height:100%;width:auto;filter:drop-shadow(0 4px 8px rgba(90,50,110,.2))}
 .nav-label{font-size:clamp(18px,3.4vw,27px);font-weight:900;line-height:1.05}
 .nav-sub{font-size:clamp(12px,2.4vw,16px);color:#6d5545;font-weight:700}
-.home-tagline{font-size:clamp(15px,4vw,22px);font-weight:900;color:#c05a8a;letter-spacing:.6px}
+.home-tagline{font-size:clamp(15px,4vw,22px);font-weight:900;color:#1D4ED8;letter-spacing:.6px}
 
 /* ---------------- Play stage & worlds ---------------- */
 
 .stage{position:absolute;inset:0;overflow:hidden;touch-action:none}
-.world-piano{background:linear-gradient(180deg,#ffd9e8 0%,#ffeef7 45%,#d9f6ff 100%)}
+.world-piano{background:linear-gradient(180deg,#7DD3FC 0%,#EFF6FF 45%,#BAE6FD 100%)}
 .world-drums{background:linear-gradient(180deg,#ffe0b8 0%,#fff0d6 50%,#d9f6ff 100%)}
 .world-xylophone{background:linear-gradient(180deg,#c9f0ff 0%,#e4d7ff 55%,#ffe3bd 100%)}
 .world-garden{background:linear-gradient(180deg,#8fd8ff 0%,#bdeffb 38%,#e6ffd9 72%,#c9f2a8 100%)}
-.world-dance{background:linear-gradient(180deg,#b388ff 0%,#ff9ec7 48%,#ffd9e8 78%,#fff3bf 100%)}
+.world-dance{background:linear-gradient(180deg,#1E3A8A 0%,#2563EB 48%,#38BDF8 78%,#FDBA74 100%)}
 
 .decor-layer{position:absolute;inset:0;pointer-events:none;overflow:hidden}
 .decor-cloud{
@@ -133,7 +133,7 @@ body{
 .decor-star.ds-a{font-size:26px;top:12%;left:38%}
 .decor-star.ds-b{font-size:20px;top:22%;right:22%;animation-delay:.9s}
 .decor-note{position:absolute;font-weight:900;opacity:.75;animation:floatNoteUp 9s ease-in-out infinite}
-.decor-note.dn-a{left:16%;bottom:38%;font-size:28px;color:#ff6b9d}
+.decor-note.dn-a{left:16%;bottom:38%;font-size:28px;color:#F97316}
 .decor-note.dn-b{right:13%;bottom:44%;font-size:24px;color:#7c5cff;animation-delay:2.4s}
 .decor-note.dn-c{left:58%;bottom:30%;font-size:22px;color:#3da35d;animation-delay:4.8s}
 .decor-hills{position:absolute;left:0;right:0;bottom:0;width:100%;height:34%}
@@ -147,7 +147,7 @@ body{
 /* Little Piano */
 .piano-panel{
   position:absolute;top:calc(64px + var(--safe-t));left:50%;transform:translateX(-50%);
-  background:rgba(255,255,255,.9);color:#c05a8a;font-weight:900;letter-spacing:.6px;
+  background:rgba(255,255,255,.9);color:#1D4ED8;font-weight:900;letter-spacing:.6px;
   padding:8px 24px;border-radius:999px;font-size:clamp(16px,4.4vw,26px);
   box-shadow:0 6px 16px rgba(160,90,140,.22);white-space:nowrap;
 }
@@ -217,7 +217,7 @@ body{
 .phoebi-wrap{
   position:absolute;right:max(10px,env(safe-area-inset-right));
   bottom:calc(var(--dock-h) + var(--safe-b) + 8px);
-  width:clamp(112px,28vmin,185px);z-index:70;cursor:pointer;touch-action:none;
+  width:clamp(126px,30vmin,205px);z-index:70;cursor:pointer;touch-action:none;
   -webkit-user-select:none;user-select:none;
 }
 .phoebi-wrap::after{content:"";position:absolute;inset:-8px}
@@ -238,8 +238,8 @@ body{
 .phoebi-body.is-dancing.dance-jump{animation:phoebiJump .5s cubic-bezier(.34,1.56,.64,1) infinite}
 
 /* per-world Phoebi spots (playScreen carries the world class) */
-.world-piano .phoebi-wrap{right:auto;left:max(10px,env(safe-area-inset-left));width:clamp(94px,23vmin,148px)}
-.world-xylophone .phoebi-wrap{right:auto;left:max(10px,env(safe-area-inset-left));width:clamp(94px,23vmin,148px)}
+.world-piano .phoebi-wrap{right:auto;left:max(10px,env(safe-area-inset-left));width:clamp(82px,20vmin,124px)}
+.world-xylophone .phoebi-wrap{right:auto;left:max(10px,env(safe-area-inset-left));width:clamp(82px,20vmin,124px)}
 .world-drums .phoebi-wrap{top:calc(56px + var(--safe-t));bottom:auto;width:clamp(88px,21vmin,138px)}
 .world-garden .phoebi-wrap{width:clamp(100px,25vmin,165px)}
 .world-dance .phoebi-wrap{
@@ -292,18 +292,18 @@ body{
 }
 .parent-btn:hover,.parent-btn:focus-visible{opacity:1}
 .parent-btn .hold-ring{position:absolute;inset:-4px;width:46px;height:46px;transform:rotate(-90deg);pointer-events:none}
-.parent-btn .hold-ring circle{fill:none;stroke:#ff6b9d;stroke-width:3.5;stroke-linecap:round;stroke-dasharray:120;stroke-dashoffset:120}
+.parent-btn .hold-ring circle{fill:none;stroke:#2563EB;stroke-width:3.5;stroke-linecap:round;stroke-dasharray:120;stroke-dashoffset:120}
 .parent-btn.is-holding .hold-ring circle{animation:holdFill 2s linear forwards}
 @keyframes holdFill{from{stroke-dashoffset:120}to{stroke-dashoffset:0}}
 
 .parent-panel{
   position:absolute;inset:0;z-index:120;background:rgba(70,50,90,.45);
   backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);
-  display:grid;place-items:center;padding:20px;
+  display:flex;overflow-y:auto;padding:20px;
 }
 .parent-panel[hidden]{display:none}
 .parent-card{
-  position:relative;width:min(440px,100%);max-height:92dvh;overflow:auto;
+  position:relative;width:min(440px,100%);margin:auto;max-height:92dvh;overflow:auto;
   background:#fffdf7;border-radius:28px;padding:30px 26px 24px;
   box-shadow:0 24px 60px rgba(40,20,60,.35);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;
   animation:parentIn .3s cubic-bezier(.34,1.4,.64,1);
@@ -313,12 +313,12 @@ body{
 .parent-sub{font-size:14px;color:#8a7a68;margin-bottom:14px;line-height:1.45}
 .parent-close{
   position:absolute;top:14px;right:14px;width:42px;height:42px;border-radius:50%;
-  border:none;background:#ffe3ee;color:#b03060;font-size:17px;cursor:pointer;font-weight:700;
+  border:none;background:#DBEAFE;color:#1E40AF;font-size:17px;cursor:pointer;font-weight:700;
 }
 .parent-row{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 2px;border-top:1.5px solid #f3e9dc}
 .parent-row-col{flex-direction:column;align-items:stretch}
 .parent-row-label{font-size:16px;font-weight:600}
-.parent-row input[type=range]{width:100%;height:36px;accent-color:#ff8fab;cursor:pointer;margin-top:4px}
+.parent-row input[type=range]{width:100%;height:36px;accent-color:#2563EB;cursor:pointer;margin-top:4px}
 .switch{
   width:62px;height:36px;border-radius:999px;border:none;cursor:pointer;flex:none;
   background:#ffd93d;position:relative;transition:background .2s;box-shadow:inset 0 2px 5px rgba(0,0,0,.15);
@@ -331,7 +331,7 @@ body{
 .switch[aria-checked="false"] .knob{left:4px}
 .parent-menu-btn{
   width:100%;margin-top:18px;padding:15px;border:none;border-radius:18px;cursor:pointer;
-  background:linear-gradient(135deg,#ffb3d1,#ffd93d);color:#6d2137;
+  background:linear-gradient(135deg,#38BDF8,#FDBA74);color:#0C2D57;
   font-size:16.5px;font-weight:700;font-family:inherit;box-shadow:0 6px 14px rgba(200,110,140,.32);
 }
 .parent-menu-btn:active{transform:scale(.97)}
@@ -347,7 +347,7 @@ body{
   .dock{gap:9px;padding:8px 10px;max-width:97vw}
   .dock-btn{width:56px;height:56px;font-size:9.5px}
   .dock-btn .dock-icon-slot{width:29px;height:29px}
-  .phoebi-wrap{width:clamp(96px,27vw,128px)}
+  .phoebi-wrap{width:clamp(106px,30vw,144px)}
   .world-dance .phoebi-wrap{width:min(56vw,300px)}
 }
 @media (max-height:620px) and (orientation:portrait){
@@ -369,3 +369,9 @@ body{
   .float-note,.decor-note{animation-duration:22s}
   .decor-cloud,.hd-cloud{animation-duration:44s}
 }
+
+
+/* home back-to-main-menu button + instrument safe zones (mascot never covers notes) */
+.home-main-btn{left:calc(12px + env(safe-area-inset-left));top:calc(10px + var(--safe-t));width:64px;height:64px;background:#FFD93D;z-index:30}
+.world-piano .piano-world{left:max(92px,13%);right:3%}
+.world-xylophone .xylo-world{left:max(92px,15%);right:4%}

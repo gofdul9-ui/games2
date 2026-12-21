@@ -20,6 +20,7 @@
   var objectBox = $('objectBox'), objectReact = $('objectReact'), wordPill = $('wordPill');
   var vowelBar = $('vowelBar');
   var azMenuBtn = $('azMenuBtn'), azMenu = $('azMenu'), azGrid = $('azGrid');
+  var azBoard = $('azBoard'), azBoardGrid = $('azBoardGrid'), azBoardBtn = $('azBoardBtn');
   var homeMascot = $('homeMascot'), sceneMascot = $('sceneMascot');
 
   var state = { mode: 'az', letterIdx: 0, vowelIdx: 0, started: false };
@@ -81,6 +82,10 @@
     return '<svg viewBox="0 0 80 104"><path d="M40 52 v48" stroke="#fff" stroke-width="6" stroke-linecap="round"/>' +
       '<circle cx="40" cy="34" r="26" fill="#FF8FAB" stroke="#E55A7E" stroke-width="3.5"/>' +
       '<path d="M40 34 m-14 0 a14 14 0 0 1 28 0 a9 9 0 0 1 -18 0 a5 5 0 0 1 10 0" fill="none" stroke="#fff" stroke-width="4"/>' + miniFace(40, 32) + '</svg>';
+  }
+
+  function miniRocket() {
+    return '<svg viewBox="0 0 64 64"><path d="M32 3c9 8 13 20 12 34l-6 10H26l-6-10C19 23 23 11 32 3Z" fill="#fff" stroke="#1D4ED8" stroke-width="3.5" stroke-linejoin="round"/><circle cx="32" cy="24" r="7" fill="#7DD3FC" stroke="#1D4ED8" stroke-width="3"/><path d="M20 36l-7 12 10-3M44 36l7 12-10-3" fill="#F97316"/><path d="M28 50h8l-2 8a4 4 0 0 1 -4 0Z" fill="#FACC15"/></svg>';
   }
 
   function decorObj(sound, style, anim, svg, delay) {
@@ -225,9 +230,9 @@
   }, 4300);
   setInterval(function () {
     if (document.hidden || !state.started) return;
-    if (Date.now() - lastMascotTap > 12000) {
+    if (Date.now() - lastMascotTap > 8500) {
       var inner = sceneMascot.querySelector('.mascot-bob');
-      if (inner) restartAnim(inner, 'is-jump', 750);
+      if (inner) restartAnim(inner, Math.random() < 0.5 ? 'is-wave' : 'is-jump', 800);
       tempExpression(Math.random() < 0.5 ? 'terkejut' : 'usil', 1300);
     }
   }, 7000);
@@ -270,7 +275,8 @@
     h += decorObj('chime', 'right:4%;top:30%;width:clamp(150px,34vmin,250px);z-index:1', 'anim-drift-slow', miniRainbow());
     h += decorObj('bounce', 'left:7%;top:42%;width:clamp(64px,13vmin,102px);z-index:3', 'anim-float', miniBalloon('#FF8FAB', '#E55A7E'));
     h += decorObj('bounce', 'right:10%;top:48%;width:clamp(56px,11vmin,88px);z-index:3', 'anim-float2', miniBalloon('#6ECBFF', '#3a9ad6'), '-1.5');
-    var flowers = [['#FF8FAB', '#E55A7E', 6], ['#B388FF', '#8e5bd6', 20], ['#FF9F43', '#E56F2E', 46], ['#FF8FAB', '#E55A7E', 66], ['#FFD93D', '#E8A020', 84]];
+    h += decorObj('whoosh', 'left:74%;top:5%;width:clamp(52px,11vmin,84px);z-index:3', 'anim-float', miniRocket(), '-0.5');
+    var flowers = [['#38BDF8', '#0284C7', 6], ['#B388FF', '#8e5bd6', 20], ['#FF9F43', '#E56F2E', 46], ['#FF8FAB', '#E55A7E', 66], ['#FFD93D', '#E8A020', 84]];
     flowers.forEach(function (f, i) {
       h += decorObj('chime', 'left:' + f[2] + '%;bottom:3%;width:clamp(56px,11vmin,86px);z-index:4', 'anim-sway', miniFlower(f[0], f[1]), String(-i * 0.7));
     });
@@ -282,7 +288,7 @@
     /* common gentle decor in the corners (all tappable) */
     h += decorObj('whoosh', 'left:2%;top:11%;width:clamp(96px,21vmin,160px);z-index:2', 'anim-drift', miniCloud());
     h += decorObj('sparkle', 'right:17%;top:9%;width:clamp(44px,9vmin,66px);z-index:3', 'anim-twinkle', miniStar(entry.color === '#FFD93D' ? '#FFB3C7' : '#FFD93D'));
-    h += decorObj('chime', 'left:5%;bottom:15%;width:clamp(56px,11vmin,84px);z-index:3', 'anim-sway', miniFlower('#FF8FAB', '#E55A7E'));
+    h += decorObj('chime', 'left:5%;bottom:15%;width:clamp(56px,11vmin,84px);z-index:3', 'anim-sway', miniFlower('#FF9F43', '#E56F2E'));
     h += decorObj('bounce', 'right:5%;top:30%;width:clamp(54px,10vmin,80px);z-index:2', 'anim-float', miniBalloon('#FFD93D', '#E8A020'));
 
     if (state.mode === 'az') {
@@ -293,7 +299,7 @@
       for (var i = 0; i < 5; i++) {
         h += '<div class="fall-apple" style="left:' + (8 + i * 19) + '%;animation-duration:' + (5.5 + (i % 3)) + 's;animation-delay:' + (-i * 1.7) + 's">' + ART.apel() + '</div>';
       }
-      h += decorObj('chime', 'right:7%;bottom:14%;width:clamp(54px,10vmin,80px);z-index:3', 'anim-sway', miniFlower('#FF8FAB', '#E55A7E'), '-0.5');
+      h += decorObj('chime', 'right:7%;bottom:14%;width:clamp(54px,10vmin,80px);z-index:3', 'anim-sway', miniFlower('#FF9F43', '#E56F2E'), '-0.5');
     } else if (entry.theme === 'ocean') {
       var wavePath = '';
       for (var x = 0; x < 2880; x += 240) wavePath += ' Q' + (x + 60) + ' 6 ' + (x + 120) + ' 32 T' + (x + 240) + ' 32';
@@ -426,6 +432,45 @@
     if (navigator.vibrate) navigator.vibrate(12);
   }
 
+  /* ---------- alphabet board: letters only, full-phrase recordings ---------- */
+
+  function buildAzBoard() {
+    if (!azBoardGrid || azBoardGrid.childElementCount === 26) return;
+    LETTERS.forEach(function (e, i) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'az-tile';
+      b.setAttribute('data-board-idx', String(i));
+      b.setAttribute('aria-label', 'Huruf ' + e.l + ' untuk ' + e.word);
+      b.style.setProperty('--c', e.color);
+      b.innerHTML = '<span class="az-upper">' + e.l + '</span><span class="az-lower">' + e.l.toLowerCase() + '</span>';
+      b.addEventListener('click', function () { boardTap(i, b); });
+      azBoardGrid.appendChild(b);
+    });
+  }
+
+  function boardTap(i, btn) {
+    Audio.ensure();
+    Array.prototype.forEach.call(azBoardGrid.children, function (b, j) {
+      b.classList.toggle('is-active', j === i);
+    });
+    restartAnim(btn, 'is-pop', 500);
+    Audio.playSfx('pop');
+    var e = LETTERS[i];
+    Audio.speak({ letter: e.l, say: e.say, word: e.word, clip: 'assets/voice/' + e.l.toLowerCase() + '.mp3' }, 'phrase');
+    if (navigator.vibrate) navigator.vibrate(10);
+  }
+
+  function openAzBoard() {
+    Audio.ensure();
+    buildAzBoard();
+    closeAzMenu();
+    azBoard.hidden = false;
+    Audio.playSfx('pop');
+  }
+
+  function closeAzBoard() { if (azBoard) azBoard.hidden = true; }
+
   function goHome() {
     closeAzMenu();
     Audio.stopSpeech();
@@ -473,7 +518,7 @@
     Audio.speak(currentEntry(), 'word');
     var c = centerOf(objectBox);
     spawnParticles(c.x, c.y, { count: 10, chars: ['♥', '♪'], spread: 85 }, $('fxLayer'));
-    if (Math.random() < 0.65) mascotReact('object', sceneMascot);
+    mascotReact('object', sceneMascot);
     if (navigator.vibrate) navigator.vibrate(10);
   }
 
@@ -487,6 +532,7 @@
     var c = centerOf(el);
     var layer = el.closest('#homeScreen') ? ensureHomeFx() : $('fxLayer');
     spawnParticles(c.x, c.y, { count: 8, chars: ['★', '✿'], spread: 64 }, layer);
+    if (el.closest && el.closest('#lessonScreen')) mascotReact('object', sceneMascot);
   }
 
   /* stage gestures: tap = quick small touch · swipe L/R = prev/next */
@@ -554,7 +600,13 @@
   if (azMenuBtn) azMenuBtn.addEventListener('click', openAzMenu);
   if ($('azCloseBtn')) $('azCloseBtn').addEventListener('click', closeAzMenu);
   if (azMenu) azMenu.addEventListener('pointerdown', function (e) { if (e.target === azMenu) closeAzMenu(); });
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeAzMenu(); });
+  if (azBoardBtn) azBoardBtn.addEventListener('click', openAzBoard);
+  if ($('azBoardClose')) $('azBoardClose').addEventListener('click', closeAzBoard);
+  if (azBoard) azBoard.addEventListener('pointerdown', function (e) { if (e.target === azBoard) closeAzBoard(); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape') return;
+    if (azBoard && !azBoard.hidden) closeAzBoard(); else closeAzMenu();
+  });
   document.querySelectorAll('.vowel-btn').forEach(function (btn) {
     btn.addEventListener('click', function () {
       Audio.ensure();
