@@ -179,18 +179,21 @@
   }
 
   function buildPiano() {
-    var h = '<div class="piano-panel" aria-hidden="true"><span>♪</span> Little Piano <span>♫</span></div><div class="piano-world">';
+    var h = '<div class="piano-panel" aria-hidden="true"><span>♪</span> Rainbow Steps Piano <span>♫</span></div><div class="piano-world" aria-label="Rainbow steps piano: low notes on the top row, high notes on the bottom row">';
     DATA.PIANO_NOTES.forEach(function (n, i) {
-      h += '<div class="piano-key instrument" role="button" tabindex="0" aria-label="Piano note ' + n.name + '" data-trigger="1" data-trigger-id="piano-' + i + '" data-kind="piano" data-freq="' + n.freq + '" style="--key:' + n.color + '">' +
-        '<span class="key-star" aria-hidden="true">★</span><span class="key-note">' + n.name + '</span></div>';
+      var dots = '';
+      for (var d = 0; d < i + 1; d++) dots += '<i></i>';
+      h += '<div class="piano-key instrument" role="button" tabindex="0" aria-label="Piano note ' + n.name + ', step ' + (i + 1) + ' of 8" data-trigger="1" data-trigger-id="piano-' + i + '" data-kind="piano" data-freq="' + n.freq + '" data-step="' + (i + 1) + '" style="--key:' + n.color + ';--step:' + (i + 1) + '">' +
+        '<span class="key-steps" aria-hidden="true">' + dots + '</span><span class="key-note">' + n.name + '</span><span class="key-solfege">' + (n.solfege || '') + '</span></div>';
     });
     return h + '</div>';
   }
 
   function buildXylophone() {
-    var h = '<div class="xylo-world">';
+    var h = '<div class="xylo-world" aria-label="Rainbow xylophone ladder: bars get higher from left to right">' +
+      '<div class="xylo-decor" aria-hidden="true"><span class="mallet mallet-left"></span><span class="mallet mallet-right"></span></div>';
     DATA.XYLO_NOTES.forEach(function (n, i) {
-      h += '<div class="xylo-bar instrument" role="button" tabindex="0" aria-label="Xylophone bar ' + n.name + '" data-trigger="1" data-trigger-id="xylo-' + i + '" data-kind="xylophone" data-freq="' + n.freq + '" style="--bar:' + n.color + ';width:' + n.width + '%">' +
+      h += '<div class="xylo-bar instrument" role="button" tabindex="0" aria-label="Xylophone bar ' + n.name + ', step ' + (i + 1) + ' of 8" data-trigger="1" data-trigger-id="xylo-' + i + '" data-kind="xylophone" data-freq="' + n.freq + '" data-step="' + (i + 1) + '" style="--bar:' + n.color + ';--len:' + n.len + '%">' +
         '<span class="peg" aria-hidden="true"></span><span class="bar-note">' + n.name + '</span><span class="peg" aria-hidden="true"></span></div>';
     });
     return h + '</div>';

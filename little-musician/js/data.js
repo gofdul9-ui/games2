@@ -8,25 +8,25 @@
   'use strict';
 
   var PIANO_NOTES = [
-    { name: 'C', freq: 261.63, color: '#FF8FAB' },
-    { name: 'D', freq: 293.66, color: '#FFB35C' },
-    { name: 'E', freq: 329.63, color: '#FFD93D' },
-    { name: 'F', freq: 349.23, color: '#7ED491' },
-    { name: 'G', freq: 392.00, color: '#5BC8E8' },
-    { name: 'A', freq: 440.00, color: '#7C9DFF' },
-    { name: 'B', freq: 493.88, color: '#B388FF' },
-    { name: 'C', freq: 523.25, color: '#FF8FAB' }
+    { name: 'C', solfege: 'Do', freq: 261.63, color: '#FF8FAB' },
+    { name: 'D', solfege: 'Re', freq: 293.66, color: '#FFB35C' },
+    { name: 'E', solfege: 'Mi', freq: 329.63, color: '#FFD93D' },
+    { name: 'F', solfege: 'Fa', freq: 349.23, color: '#7ED491' },
+    { name: 'G', solfege: 'Sol', freq: 392.00, color: '#5BC8E8' },
+    { name: 'A', solfege: 'La', freq: 440.00, color: '#7C9DFF' },
+    { name: 'B', solfege: 'Si', freq: 493.88, color: '#B388FF' },
+    { name: 'C', solfege: 'Do', freq: 523.25, color: '#FF8FAB' }
   ];
 
   var XYLO_NOTES = [
-    { name: 'C', freq: 523.25,  color: '#FF6B8A', width: 96 },
-    { name: 'D', freq: 587.33,  color: '#FF9F43', width: 90 },
-    { name: 'E', freq: 659.25,  color: '#FFD93D', width: 84 },
-    { name: 'F', freq: 698.46,  color: '#57C96B', width: 78 },
-    { name: 'G', freq: 783.99,  color: '#3FB8CC', width: 72 },
-    { name: 'A', freq: 880.00,  color: '#5C8DFF', width: 66 },
-    { name: 'B', freq: 987.77,  color: '#9B7BFF', width: 60 },
-    { name: 'C', freq: 1046.50, color: '#FF6B9D', width: 54 }
+    { name: 'C', solfege: 'Do', freq: 523.25,  color: '#FF6B8A', len: 100 },
+    { name: 'D', solfege: 'Re', freq: 587.33,  color: '#FF9F43', len: 96 },
+    { name: 'E', solfege: 'Mi', freq: 659.25,  color: '#FFD93D', len: 92 },
+    { name: 'F', solfege: 'Fa', freq: 698.46,  color: '#57C96B', len: 88 },
+    { name: 'G', solfege: 'Sol', freq: 783.99,  color: '#3FB8CC', len: 84 },
+    { name: 'A', solfege: 'La', freq: 880.00,  color: '#5C8DFF', len: 80 },
+    { name: 'B', solfege: 'Si', freq: 987.77,  color: '#9B7BFF', len: 76 },
+    { name: 'C', solfege: 'Do', freq: 1046.50, color: '#FF6B9D', len: 72 }
   ];
 
   var EXPRESSIONS = ['senang', 'tertawa', 'jatuh_cinta', 'terkejut', 'usil', 'malu'];
@@ -42,9 +42,9 @@
   /* ---------- dock icons (48px grid) ---------- */
 
   var ICONS = {
-    piano: '<svg viewBox="0 0 48 48" class="dock-icon"><rect x="6" y="9" width="36" height="30" rx="6" fill="#fff" stroke="#E56F8A" stroke-width="2.4"/><g fill="#43506B"><rect x="11" y="9" width="5" height="15" rx="2"/><rect x="19" y="9" width="5" height="15" rx="2"/><rect x="27" y="9" width="5" height="15" rx="2"/><rect x="35" y="9" width="5" height="15" rx="2"/></g><path d="M14 34h3M22 34h3M30 34h3" stroke="#E56F8A" stroke-width="2.4" stroke-linecap="round"/></svg>',
+    piano: '<svg viewBox="0 0 48 48" class="dock-icon"><rect x="5" y="8" width="38" height="32" rx="8" fill="#fff" stroke="#2563EB" stroke-width="2.4"/><g><rect x="10" y="13" width="7" height="9" rx="2" fill="#FF8FAB"/><rect x="18.5" y="13" width="7" height="9" rx="2" fill="#FFB35C"/><rect x="27" y="13" width="7" height="9" rx="2" fill="#FFD93D"/><rect x="35.5" y="13" width="6" height="9" rx="2" fill="#7ED491"/><rect x="10" y="25" width="7" height="9" rx="2" fill="#5BC8E8"/><rect x="18.5" y="25" width="7" height="9" rx="2" fill="#7C9DFF"/><rect x="27" y="25" width="7" height="9" rx="2" fill="#B388FF"/><rect x="35.5" y="25" width="6" height="9" rx="2" fill="#FF8FAB"/></g></svg>',
     drums: '<svg viewBox="0 0 48 48" class="dock-icon"><ellipse cx="24" cy="14" rx="16" ry="5" fill="#FFF2DF" stroke="#E56F2E" stroke-width="2.4"/><path d="M8 14 L12 36 Q24 41 36 36 L40 14 Q24 19 8 14Z" fill="#FF9F6E" stroke="#E56F2E" stroke-width="2.4" stroke-linejoin="round"/><path d="M13 20 L20 30 M35 20 L28 30" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg>',
-    xylophone: '<svg viewBox="0 0 48 48" class="dock-icon"><g stroke="#8A5A44" stroke-width="2"><line x1="14" y1="8" x2="24" y2="40"/><line x1="34" y1="8" x2="24" y2="40"/></g><rect x="8" y="10" width="32" height="6" rx="3" fill="#FF6B8A"/><rect x="11" y="18" width="26" height="6" rx="3" fill="#FFD93D"/><rect x="14" y="26" width="20" height="6" rx="3" fill="#57C96B"/><rect x="17" y="34" width="14" height="6" rx="3" fill="#5C8DFF"/></svg>',
+    xylophone: '<svg viewBox="0 0 48 48" class="dock-icon"><line x1="5" y1="15" x2="44" y2="15" stroke="#8A5A44" stroke-width="2.2" stroke-linecap="round"/><rect x="7" y="8" width="3.6" height="32" rx="1.8" fill="#FF6B8A"/><rect x="12" y="8" width="3.6" height="29" rx="1.8" fill="#FF9F43"/><rect x="17" y="8" width="3.6" height="26" rx="1.8" fill="#FFD93D"/><rect x="22" y="8" width="3.6" height="23" rx="1.8" fill="#57C96B"/><rect x="27" y="8" width="3.6" height="20" rx="1.8" fill="#3FB8CC"/><rect x="32" y="8" width="3.6" height="17" rx="1.8" fill="#5C8DFF"/><rect x="37" y="8" width="3.6" height="14" rx="1.8" fill="#9B7BFF"/><rect x="42" y="8" width="3.6" height="12" rx="1.8" fill="#FF6B9D"/></svg>',
     garden: '<svg viewBox="0 0 48 48" class="dock-icon"><g fill="#FF8FAB" stroke="#E55A7E" stroke-width="1.6"><circle cx="24" cy="12" r="6.5"/><circle cx="35" cy="20" r="6.5"/><circle cx="31" cy="32" r="6.5"/><circle cx="17" cy="32" r="6.5"/><circle cx="13" cy="20" r="6.5"/></g><circle cx="24" cy="22" r="6" fill="#FFD93D" stroke="#F4A900" stroke-width="1.8"/><circle cx="22" cy="21" r="1.1" fill="#7a4a12"/><circle cx="26" cy="21" r="1.1" fill="#7a4a12"/><path d="M22 24.5c1.3 1.1 2.7 1.1 4 0" fill="none" stroke="#7a4a12" stroke-width="1.6" stroke-linecap="round"/><path d="M24 44c0-6 0-10 0-13" stroke="#3da35d" stroke-width="3" fill="none" stroke-linecap="round"/></svg>',
     dance: '<svg viewBox="0 0 48 48" class="dock-icon"><path d="M24 5l4.6 9.6 10.6 1.4-7.7 7.3 2 10.4L24 28.7l-9.5 5 2-10.4L8.8 16l10.6-1.4z" fill="#FFD93D" stroke="#F4A900" stroke-width="2.2" stroke-linejoin="round"/><path d="M36 8v8M36 8c-3 1-4.5 3-4.5 5.5M40 6v8M40 6c-3 1-4.5 3-4.5 5.5" stroke="#B388FF" stroke-width="2" fill="none" stroke-linecap="round"/></svg>'
   };

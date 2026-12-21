@@ -19,9 +19,9 @@ plays her signature sound). Three giant doors lead in:
 
 | World | What children discover |
 |---|---|
-| 🎹 **Little Piano** | 8 big rainbow keys (C4–C5) — tap or swipe across them for glissando melodies |
+| 🎹 **Little Piano** | 8 giant rainbow step-pads in two rows of four (C4–C5) — rising dots show the pitch staircase; tap or swipe for glissando melodies |
 | 🥁 **Happy Drums** | Big drum, bongos, hand drum, tambourine and a gentle cymbal — swipe the skins for soft rolls |
-| 🌈 **Rainbow Xylophone** | 8 bright bars (C5–C6) with glowing pegs — tap or sweep for sparkling runs |
+| 🌈 **Rainbow Xylophone** | 8 graduated ladder bars (C5–C6) with glowing pegs and mallets — in landscape they stand side-by-side; in portrait they fold into two rows of four |
 | 🌸 **Magical Music Garden** | Singing flowers, a chime star, bell tree, boing mushroom, bubble pops, a chirping bird and wind chimes |
 | ⭐ **Music & Dance** | Phoebi dances (bounce, side-to-side, spin, wave, jump) to the beat; tap decorations and swipe colorful note trails |
 
@@ -36,8 +36,11 @@ One central **AudioManager** (`js/audio.js`) with separate channels for
 - Piano, xylophone, drums, bells, chimes, bird chirps and bubbles are synthesized live
   with the Web Audio API at their true frequencies — instant, distinct, and impossible
   to break. A compressor plus a voice cap keeps polyphony gentle and clip-free.
-- Each world has its own soft looping BGM; the music **ducks automatically** while an
-  instrument plays, so little melodies always shine through.
+- Each world has its own looping BGM character, not just a new melody: a music-box
+  lullaby at home, a warm piano arpeggio with bass, a drum groove, bright xylophone
+  mallet plucks, sparse garden chimes with breeze and birdsong, and a bouncy party
+  beat for dancing. The music **ducks automatically** while an instrument plays, so
+  little melodies always shine through.
 - Phoebi's voice streams her existing clip on first use, with a synthesized giggle as
   a graceful fallback.
 - Audio starts only after the first tap (browser autoplay rules), pauses when the tab
