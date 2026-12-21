@@ -143,40 +143,74 @@ body{
 .instrument{position:absolute;cursor:pointer;touch-action:none;-webkit-user-select:none;user-select:none;transition:transform .13s ease,filter .13s ease;outline:none}
 .instrument svg{display:block;width:100%;height:auto;pointer-events:none;filter:drop-shadow(0 10px 18px rgba(80,50,110,.22))}
 .instrument:focus-visible{filter:brightness(1.06) drop-shadow(0 0 10px rgba(255,217,61,.9))}
+.instrument>*{pointer-events:none}
 
-/* Little Piano */
+/* Little Piano: two rows of four giant rainbow step-pads.
+   Low notes C-D-E-F sit on the top row; G-A-B-C continue below.
+   The rising dots make the pitch staircase visible at a glance. */
 .piano-panel{
-  position:absolute;top:calc(64px + var(--safe-t));left:50%;transform:translateX(-50%);
-  background:rgba(255,255,255,.9);color:#1D4ED8;font-weight:900;letter-spacing:.6px;
+  position:absolute;top:calc(64px + var(--safe-t));left:50%;transform:translateX(-50%);z-index:5;
+  background:rgba(255,255,255,.92);color:#1D4ED8;font-weight:900;letter-spacing:.6px;
   padding:8px 24px;border-radius:999px;font-size:clamp(16px,4.4vw,26px);
-  box-shadow:0 6px 16px rgba(160,90,140,.22);white-space:nowrap;
+  box-shadow:0 6px 16px rgba(37,99,235,.18);white-space:nowrap;
 }
 .piano-world{
-  position:absolute;left:3%;right:3%;top:21%;bottom:calc(var(--dock-h) + var(--safe-b) + 16px);
-  display:flex;gap:8px;align-items:stretch;
+  position:absolute;left:3%;right:3%;top:20%;bottom:calc(var(--dock-h) + var(--safe-b) + 16px);z-index:1;
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));
+  gap:clamp(10px,2vw,22px);padding:clamp(12px,2.4vw,20px);
+  background:linear-gradient(180deg,rgba(255,255,255,.92),rgba(191,219,254,.78));
+  border:5px solid rgba(255,255,255,.95);border-radius:36px;
+  box-shadow:0 18px 38px rgba(29,78,216,.20),inset 0 3px 0 rgba(255,255,255,.9);
 }
 .piano-key{
-  flex:1 1 0;min-width:0;border-radius:20px 20px 30px 30px;background:var(--key,#fff);
-  border:5px solid rgba(255,255,255,.95);box-shadow:0 12px 24px rgba(80,50,110,.2),inset 0 -8px 0 rgba(0,0,0,.08),inset 0 4px 0 rgba(255,255,255,.6);
-  display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:16px;color:#fff;
+  position:relative;min-width:0;min-height:0;border-radius:28px;background:linear-gradient(180deg,rgba(255,255,255,.42),rgba(255,255,255,0) 42%),var(--key,#fff);
+  border:5px solid rgba(255,255,255,.96);box-shadow:0 12px 24px rgba(80,50,110,.18),inset 0 -9px 0 rgba(0,0,0,.09),inset 0 4px 0 rgba(255,255,255,.55);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(4px,1.2vh,10px);
+  padding:12px 6px;color:#fff;overflow:hidden;
 }
-.piano-key .key-note{font-size:clamp(22px,6vw,38px);font-weight:900;text-shadow:0 2px 6px rgba(90,40,60,.45);line-height:1}
-.piano-key .key-star{font-size:clamp(16px,4vw,26px);text-shadow:0 2px 6px rgba(90,40,60,.35);margin-bottom:auto;margin-top:14px}
-.piano-key.is-hit{transform:translateY(10px) scale(.965);filter:brightness(1.14) saturate(1.15)}
+.piano-key .key-steps{display:flex;flex-wrap:wrap;justify-content:center;gap:3px;min-height:8px;max-width:92%}
+.piano-key .key-steps i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.96);box-shadow:0 1px 3px rgba(90,40,60,.35)}
+.piano-key .key-note{font-size:clamp(30px,7vw,54px);font-weight:900;text-shadow:0 3px 8px rgba(90,40,60,.45);line-height:1}
+.piano-key .key-solfege{font-size:clamp(12px,2.7vw,19px);font-weight:900;letter-spacing:1.4px;text-transform:uppercase;text-shadow:0 2px 5px rgba(90,40,60,.4);line-height:1}
+.piano-key.is-hit{transform:translateY(7px) scale(.965);filter:brightness(1.16) saturate(1.16)}
 
-/* Rainbow Xylophone */
+/* Rainbow Xylophone: classic graduated ladder. In landscape the
+   bars stand side-by-side and shrink left→right as pitch rises;
+   in portrait they fold into two rows of four long, fat bars. */
 .xylo-world{
-  position:absolute;left:6%;right:6%;top:15%;bottom:calc(var(--dock-h) + var(--safe-b) + 18px);
-  display:flex;flex-direction:column;justify-content:center;align-items:center;gap:clamp(7px,1.7vh,13px);
+  position:absolute;left:6%;right:6%;top:14%;bottom:calc(var(--dock-h) + var(--safe-b) + 18px);
+  display:grid;grid-template-columns:repeat(8,minmax(0,1fr));grid-template-rows:1fr;align-items:start;
+  gap:clamp(8px,1.5vw,18px);padding:clamp(16px,3vw,30px);
+  background:linear-gradient(180deg,rgba(255,255,255,.78),rgba(255,237,213,.42));
+  border:5px solid rgba(255,255,255,.92);border-radius:38px;
+  box-shadow:0 18px 38px rgba(80,50,110,.18),inset 0 3px 0 rgba(255,255,255,.9);
 }
+.xylo-world::before,.xylo-world::after{
+  content:"";position:absolute;left:5%;right:5%;height:10px;border-radius:999px;pointer-events:none;
+  background:linear-gradient(180deg,#D9A05B,#A8743B);opacity:.72;box-shadow:0 2px 5px rgba(90,58,41,.25);
+}
+.xylo-world::before{top:16%}
+.xylo-world::after{top:74%}
 .xylo-bar{
-  height:clamp(36px,7.2vh,56px);border-radius:20px;background:linear-gradient(180deg,rgba(255,255,255,.5),rgba(255,255,255,0) 45%),var(--bar,#FFD93D);
-  border:4px solid rgba(255,255,255,.92);box-shadow:0 10px 20px rgba(80,50,110,.22),inset 0 -5px 0 rgba(0,0,0,.09);
-  display:flex;align-items:center;justify-content:space-between;padding:0 18px;color:#fff;
+  position:relative;z-index:1;height:var(--len,90%);min-height:96px;width:100%;
+  border-radius:24px;background:linear-gradient(90deg,rgba(255,255,255,.42),rgba(255,255,255,0) 48%),var(--bar,#FFD93D);
+  border:4px solid rgba(255,255,255,.94);box-shadow:0 12px 22px rgba(80,50,110,.20),inset 0 -6px 0 rgba(0,0,0,.09);
+  display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:16px 6px;color:#fff;
 }
-.xylo-bar .peg{width:13px;height:13px;border-radius:50%;background:#fff;box-shadow:inset 0 -2px 3px rgba(0,0,0,.2),0 1px 3px rgba(0,0,0,.2);flex:none}
-.xylo-bar .bar-note{font-size:clamp(18px,4.6vw,28px);font-weight:900;text-shadow:0 2px 6px rgba(90,40,60,.4)}
+.xylo-bar .peg{width:14px;height:14px;border-radius:50%;background:#fff;box-shadow:inset 0 -2px 3px rgba(0,0,0,.2),0 1px 3px rgba(0,0,0,.2);flex:none}
+.xylo-bar .bar-note{font-size:clamp(22px,5vw,36px);font-weight:900;text-shadow:0 2px 6px rgba(90,40,60,.4);line-height:1}
 .xylo-bar.is-hit{transform:scale(1.045);filter:brightness(1.22) drop-shadow(0 0 14px rgba(255,255,255,.95))}
+.xylo-decor{position:absolute;inset:0;z-index:3;pointer-events:none}
+.xylo-decor .mallet{position:absolute;top:-20px;width:10px;height:88px;border-radius:999px;background:linear-gradient(180deg,#C98A4B,#8A5A44);box-shadow:0 4px 8px rgba(90,58,41,.25)}
+.xylo-decor .mallet::after{content:"";position:absolute;top:-17px;left:50%;transform:translateX(-50%);width:31px;height:31px;border-radius:50%;background:#FFD93D;border:3px solid #F4A900;box-shadow:0 4px 9px rgba(90,58,41,.25)}
+.xylo-decor .mallet-left{right:25%;transform:rotate(24deg)}
+.xylo-decor .mallet-right{right:11%;transform:rotate(43deg)}
+@media (orientation:portrait){
+  .xylo-world{grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));align-items:center}
+  .xylo-world::before,.xylo-world::after{display:none}
+  .xylo-bar{width:var(--len,92%);height:clamp(54px,9vh,74px);min-height:54px;justify-self:center;align-items:center;flex-direction:row;padding:0 16px}
+  .xylo-decor{display:none}
+}
 
 /* Happy Drums */
 .drums-world{position:absolute;inset:0}
@@ -373,6 +407,14 @@ body{
 
 /* home back-to-main-menu button + instrument safe zones (mascot never covers notes) */
 .home-main-btn{left:calc(12px + env(safe-area-inset-left));top:calc(10px + var(--safe-t));width:64px;height:64px;background:#FFD93D;z-index:30}
-.world-piano .piano-world{left:max(72px,12%);right:3%}
-.world-xylophone .xylo-world{left:max(72px,13%);right:4%}
+.world-piano .piano-world{left:max(132px,15%);right:3%}
+.world-xylophone .xylo-world{left:max(132px,15%);right:4%}
+@media (orientation:portrait){
+  .world-piano .piano-world{left:max(88px,22%);top:17%}
+  .world-xylophone .xylo-world{left:max(88px,22%);top:12%}
+  .world-piano .phoebi-wrap,.world-xylophone .phoebi-wrap{width:76px}
+}
+@media (max-height:560px) and (orientation:landscape){
+  .world-piano .piano-world{top:25%}
+}
 .world-piano .phoebi-wrap,.world-xylophone .phoebi-wrap{pointer-events:none}

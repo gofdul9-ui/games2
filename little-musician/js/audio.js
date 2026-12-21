@@ -19,12 +19,12 @@
 
   /* Gentle original loops, a different mood per world. 0 = rest. */
   var SCENES = {
-    home:     { step: 0.44, roots: [48, 43, 45, 41], melody: [72,0,76,79, 81,79,76,74, 72,74,76,79, 84,81,79,76, 74,76,79,81, 79,76,74,72, 76,74,71,72, 74,0,0,0] },
-    piano:    { step: 0.42, roots: [48, 45, 41, 43], melody: [72,76,79,76, 77,81,79,76, 74,79,81,79, 76,74,72,74, 76,79,84,79, 81,79,76,74, 72,74,76,0, 74,0,0,0] },
-    drums:    { step: 0.34, roots: [45, 41, 48, 43], melody: [69,0,72,0, 76,0,72,0, 69,0,74,0, 76,79,76,74, 72,0,74,0, 79,0,76,0, 74,72,69,0, 72,0,0,0], percussion: true },
-    xylophone:{ step: 0.40, roots: [48, 43, 41, 45], melody: [72,74,76,79, 81,79,76,74, 72,74,76,79, 84,81,79,76, 79,81,84,86, 84,81,79,76, 74,76,79,76, 74,0,72,0] },
-    garden:   { step: 0.50, roots: [43, 48, 41, 45], melody: [67,71,74,71, 76,74,71,67, 69,72,76,74, 71,69,67,69, 72,74,79,76, 74,71,69,71, 67,69,71,0, 72,0,0,0] },
-    dance:    { step: 0.32, roots: [48, 41, 43, 48], melody: [72,76,79,84, 81,79,76,79, 77,81,84,81, 79,76,74,76, 72,76,79,84, 86,84,81,79, 81,79,76,74, 72,74,76,0], percussion: true }
+    home:     { step: 0.44, style: 'music-box', roots: [48, 43, 45, 41], melody: [72,0,76,79, 81,79,76,74, 72,74,76,79, 84,81,79,76, 74,76,79,81, 79,76,74,72, 76,74,71,72, 74,0,0,0] },
+    piano:    { step: 0.38, style: 'piano', roots: [48, 45, 41, 43], melody: [72,76,79,76, 77,81,79,76, 74,79,81,79, 76,74,72,74, 76,79,84,79, 81,79,76,74, 72,74,76,0, 74,0,0,0] },
+    drums:    { step: 0.27, style: 'drums', roots: [45, 41, 48, 43], melody: [69,0,72,0, 76,0,72,0, 69,0,74,0, 76,79,76,74, 72,0,74,0, 79,0,76,0, 74,72,69,0, 72,0,0,0], percussion: true },
+    xylophone:{ step: 0.34, style: 'mallet', roots: [48, 43, 41, 45], melody: [72,74,76,79, 81,79,76,74, 72,74,76,79, 84,81,79,76, 79,81,84,86, 84,81,79,76, 74,76,79,76, 74,0,72,0] },
+    garden:   { step: 0.52, style: 'garden', roots: [43, 48, 41, 45], melody: [67,71,74,71, 76,74,71,67, 69,72,76,74, 71,69,67,69, 72,74,79,76, 74,71,69,71, 67,69,71,0, 72,0,0,0] },
+    dance:    { step: 0.24, style: 'party', roots: [48, 41, 43, 48], melody: [72,76,79,84, 81,79,76,79, 77,81,84,81, 79,76,74,76, 72,76,79,84, 86,84,81,79, 81,79,76,74, 72,74,76,0], percussion: true }
   };
 
   function loadSettings() {
@@ -244,23 +244,104 @@
     }
     if (this.nextNoteTime < this.ctx.currentTime) this.nextNoteTime = this.ctx.currentTime + 0.05;
   };
+  AudioManager.prototype._musicTone = function (freq, dur, type, vol, t, attack, filterFreq, freqEnd) {
+    this._tone({ freq: freq, dur: dur, type: type, vol: vol, when: t, dest: this.musicGain, attack: attack || 0.01, filterFreq: filterFreq, freqEnd: freqEnd });
+  };
+  AudioManager.prototype._musicNoise = function (dur, vol, t, type, freq, freqEnd, q, attack) {
+    this._noise({ dur: dur, vol: vol, when: t, dest: this.musicGain, filterType: type, freq: freq, freqEnd: freqEnd, q: q, attack: attack || 0.004 });
+  };
+
+  /* Each world has its own BGM character, not just a new melody:
+     home = music box, piano = warm arpeggio + bass, drums = groove,
+     xylophone = bright mallet plucks, garden = sparse chimes + breeze,
+     dance = bouncy party beat with kick, clap and hats. */
   AudioManager.prototype._playStep = function (cfg, idx, t) {
     var note = cfg.melody[idx];
-    if (note) {
-      this._tone({ freq: midiHz(note), dur: cfg.step * 1.7, type: 'triangle', vol: 0.13, when: t, dest: this.musicGain, attack: 0.02, filterFreq: 2200 });
-      this._tone({ freq: midiHz(note) * 2, dur: cfg.step * 1.1, type: 'sine', vol: 0.028, when: t, dest: this.musicGain, attack: 0.02 });
+    var style = cfg.style || 'music-box';
+    var root = cfg.roots[Math.floor(idx / 8) % cfg.roots.length];
+    var rootFreq = midiHz(root);
+
+    if (style === 'drums') {
+      if (idx % 4 === 0) this._musicTone(132, 0.18, 'sine', 0.17, t, 0.003, null, 46);
+      if (idx % 4 === 2) {
+        this._musicNoise(0.05, 0.026, t, 'highpass', 6500, null, 0.8, 0.002);
+        this._musicTone(1900, 0.045, 'triangle', 0.018, t, 0.002, 2600);
+      }
+      if (idx % 2 === 1) this._musicNoise(0.028, 0.008, t, 'highpass', 8000, null, 0.7, 0.002);
+      if (idx % 8 === 0) this._musicTone(rootFreq, cfg.step * 3, 'sine', 0.09, t, 0.01);
+      if (idx % 8 === 4) this._musicTone(midiHz(root + 7), cfg.step * 2, 'sine', 0.055, t, 0.01);
+      if (idx % 8 === 6) this._musicTone(midiHz(root + 24), 0.18, 'sine', 0.07, t, 0.003, null, midiHz(root + 16));
+      if ((idx === 14 || idx === 22) && note) this._musicTone(midiHz(note), cfg.step * 1.3, 'triangle', 0.035, t, 0.005, 1400);
+      return;
     }
-    if (idx % 8 === 0) {
-      var root = cfg.roots[Math.floor(idx / 8) % cfg.roots.length];
-      this._tone({ freq: midiHz(root), dur: cfg.step * 7.4, type: 'sine', vol: 0.085, when: t, dest: this.musicGain, attack: 0.3 });
-      var chord = [0, 4, 7];
-      for (var i = 0; i < chord.length; i++) {
-        this._tone({ freq: midiHz(root + 12 + chord[i]), dur: cfg.step * 7, type: 'sine', vol: 0.02, when: t, dest: this.musicGain, attack: 0.4 });
+
+    if (style === 'garden') {
+      if (note && idx % 2 === 0) {
+        this._musicTone(midiHz(note), cfg.step * 2.7, 'triangle', 0.072, t, 0.06, 1650);
+        this._musicTone(midiHz(note) * 2, cfg.step * 1.1, 'sine', 0.012, t, 0.06);
+      }
+      if (idx % 8 === 0) {
+        var chord = [0, 4, 7];
+        for (var i = 0; i < chord.length; i++) {
+          this._musicTone(midiHz(root + 12 + chord[i]), cfg.step * 7.4, 'sine', 0.026, t, 0.55);
+        }
+      }
+      if (idx === 10 || idx === 26) {
+        var base = idx === 10 ? 2550 : 2850;
+        this._musicTone(base, 0.11, 'sine', 0.026, t, 0.015, null, base * 1.32);
+        this._musicTone(base * 1.08, 0.09, 'sine', 0.018, t + 0.14, 0.015, null, base * 1.42);
+      }
+      if (idx === 0 || idx === 16) this._musicNoise(cfg.step * 15, 0.011, t, 'bandpass', 480, 920, 0.55, 1.1);
+      return;
+    }
+
+    if (style === 'party') {
+      if (note) {
+        this._musicTone(midiHz(note), cfg.step * 1.15, 'square', 0.038, t, 0.004, 2300);
+        this._musicTone(midiHz(note), cfg.step * 1.5, 'triangle', 0.07, t, 0.006, 1800);
+      }
+      if (idx % 4 === 0) this._musicTone(148, 0.2, 'sine', 0.16, t, 0.003, null, 46);
+      if (idx % 4 === 2) {
+        this._musicNoise(0.07, 0.032, t, 'bandpass', 1250, null, 1.1, 0.002);
+        this._musicTone(rootFreq, cfg.step * 1.7, 'triangle', 0.105, t, 0.006, 900);
+      }
+      if (idx % 2 === 0) this._musicNoise(0.032, 0.015, t, 'highpass', 7200, null, 0.8, 0.002);
+      if (idx % 8 === 0) this._musicTone(midiHz(root + 12), cfg.step * 7, 'sine', 0.04, t, 0.05);
+      if (idx === 15 && note) this._musicTone(midiHz(note) * 2, cfg.step, 'sine', 0.025, t, 0.008);
+      return;
+    }
+
+    if (note) {
+      var freq = midiHz(note);
+      if (style === 'piano') {
+        this._musicTone(freq, cfg.step * 2.7, 'triangle', 0.125, t, 0.004, 1700);
+        this._musicTone(freq * 2, cfg.step * 1.15, 'sine', 0.024, t, 0.004);
+      } else if (style === 'mallet') {
+        this._musicTone(freq, cfg.step * 1.55, 'sine', 0.135, t, 0.002);
+        this._musicTone(freq * 4, cfg.step * 0.42, 'sine', 0.034, t, 0.002);
+        this._musicTone(freq * 2, cfg.step * 0.8, 'sine', 0.022, t, 0.002);
+      } else {
+        this._musicTone(freq, cfg.step * 1.8, 'sine', 0.11, t, 0.005);
+        this._musicTone(freq * 4, cfg.step * 0.45, 'sine', 0.016, t, 0.005);
       }
     }
-    if (cfg.percussion) {
-      if (idx % 4 === 0) this._tone({ freq: 120, freqEnd: 46, dur: 0.16, type: 'sine', vol: 0.1, when: t, dest: this.musicGain, attack: 0.004 });
-      if (idx % 4 === 2) this._noise({ dur: 0.05, vol: 0.014, filterType: 'highpass', freq: 6500, when: t, dest: this.musicGain, attack: 0.002 });
+
+    if (style === 'piano') {
+      if (idx % 4 === 0) this._musicTone(rootFreq, cfg.step * 3.8, 'triangle', 0.085, t, 0.01, 900);
+      if (idx % 4 === 2) this._musicTone(midiHz(root + 16), cfg.step * 1.4, 'triangle', 0.035, t, 0.008, 1500);
+      if (idx % 8 === 0) this._musicTone(midiHz(root + 19), cfg.step * 6, 'sine', 0.032, t, 0.08);
+    } else if (style === 'mallet') {
+      if (idx % 8 === 0) {
+        this._musicTone(rootFreq, cfg.step * 1.7, 'triangle', 0.07, t, 0.004, 1200);
+        this._musicTone(midiHz(root + 7), cfg.step * 1.2, 'sine', 0.032, t + 0.02, 0.004);
+      }
+      if (idx % 4 === 2 && note) this._musicTone(midiHz(note) * 2, cfg.step * 0.75, 'sine', 0.02, t + cfg.step * 0.45, 0.002);
+    } else {
+      if (idx % 16 === 0) {
+        this._musicTone(rootFreq, cfg.step * 15, 'sine', 0.052, t, 0.45);
+        this._musicTone(midiHz(root + 7), cfg.step * 15, 'sine', 0.018, t, 0.5);
+      }
+      if (idx % 16 === 14 && note) this._musicTone(midiHz(note) * 2, cfg.step * 1.1, 'sine', 0.028, t, 0.01);
     }
   };
 
