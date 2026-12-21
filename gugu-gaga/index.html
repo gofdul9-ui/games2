@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#a5e3ff">
+<meta name="description" content="Gugu Gaga – My First Alphabet World: mengenal huruf A–Z dan vokal AIUEO untuk balita 1–2 tahun lewat tap dan swipe.">
+<title>Gugu Gaga – My First Alphabet World</title>
+<link rel="icon" href="assets/icon.svg">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- ============ HOME SCREEN ============ -->
+  <section id="homeScreen" class="screen home-screen">
+    <div class="home-decor" id="homeDecor" aria-hidden="true"></div>
+
+    <div class="home-inner">
+      <h1 class="game-title" aria-label="Gugu Gaga">
+        <span style="--d:0s">G</span><span style="--d:.07s">u</span><span style="--d:.14s">g</span><span style="--d:.21s">u</span><span class="sp"></span><span style="--d:.28s">G</span><span style="--d:.35s">a</span><span style="--d:.42s">g</span><span style="--d:.49s">a</span>
+      </h1>
+      <p class="game-subtitle">My First Alphabet World</p>
+
+      <div class="home-mascot" id="homeMascot" role="button" aria-label="Gugu Gaga" tabindex="-1"></div>
+
+      <div class="mode-buttons">
+        <button id="btnAZ" class="mode-btn mode-az" aria-label="Belajar huruf A sampai Z">
+          <span class="mode-letters az">A<span>B</span>C</span>
+          <span class="mode-label">Huruf A–Z</span>
+        </button>
+        <button id="btnVowel" class="mode-btn mode-vowel" aria-label="Belajar huruf vokal A I U E O">
+          <span class="mode-letters vowel"><i class="v-a">A</i><i class="v-i">I</i><i class="v-u">U</i><i class="v-e">E</i><i class="v-o">O</i></span>
+          <span class="mode-label">Vokal AIUEO</span>
+        </button>
+      </div>
+
+      <p class="home-tagline">Play · Listen · Learn!</p>
+    </div>
+  </section>
+
+  <!-- ============ LESSON SCREEN ============ -->
+  <section id="lessonScreen" class="screen lesson-screen" hidden>
+    <div id="stage" class="stage">
+      <div id="stageBg" class="stage-bg"></div>
+      <div id="decorLayer" class="decor-layer"></div>
+
+      <div class="lesson-main">
+        <div class="letter-card" id="letterCard" data-tap="letter" role="button" aria-label="Dengarkan huruf">
+          <span id="letterUpper" class="letter-upper">A</span>
+          <span id="letterLower" class="letter-lower">a</span>
+        </div>
+
+        <div class="object-box" id="objectBox" data-tap="object" role="button" aria-label="Dengarkan nama benda">
+          <div id="objectReact" class="object-react"></div>
+        </div>
+
+        <div id="wordPill" class="word-pill">A untuk Apel</div>
+      </div>
+
+      <div id="fxLayer" class="fx-layer" aria-hidden="true"></div>
+    </div>
+
+    <button id="homeBtn" class="round-btn home-btn" aria-label="Kembali ke menu utama">
+      <svg viewBox="0 0 48 48" width="34" height="34"><path d="M8 22 L24 7 L40 22 V39 a3 3 0 0 1 -3 3 H28 V30 h-8 v12 H11 a3 3 0 0 1 -3 -3Z" fill="#fff" stroke="#8a5a44" stroke-width="2.4" stroke-linejoin="round"/></svg>
+    </button>
+
+    <div id="vowelBar" class="vowel-bar" hidden role="group" aria-label="Pilih huruf vokal">
+      <button class="vowel-btn" data-vowel="0" style="--c:#FF6B8A">A</button>
+      <button class="vowel-btn" data-vowel="1" style="--c:#4AA8E0">I</button>
+      <button class="vowel-btn" data-vowel="2" style="--c:#57B96B">U</button>
+      <button class="vowel-btn" data-vowel="3" style="--c:#B388FF">E</button>
+      <button class="vowel-btn" data-vowel="4" style="--c:#FF9F43">O</button>
+    </div>
+
+    <button id="prevBtn" class="round-btn nav-arrow prev-arrow" aria-label="Huruf sebelumnya">
+      <svg viewBox="0 0 48 48" width="36" height="36"><path d="M30 10 L16 24 L30 38" fill="none" stroke="#8a5a44" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <button id="nextBtn" class="round-btn nav-arrow next-arrow" aria-label="Huruf berikutnya">
+      <svg viewBox="0 0 48 48" width="36" height="36"><path d="M18 10 L32 24 L18 38" fill="none" stroke="#8a5a44" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+
+    <div id="sceneMascot" class="scene-mascot" role="button" aria-label="Gugu Gaga" tabindex="-1"></div>
+  </section>
+
+  <!-- Parent Corner trigger: tiny corner gear, hold 2 seconds -->
+  <button id="parentBtn" class="parent-btn" aria-label="Sudut orang tua — tekan dan tahan">
+    <span>⚙</span>
+    <svg class="hold-ring" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="19"/></svg>
+  </button>
+
+  <!-- ============ PARENT CORNER ============ -->
+  <div id="parentPanel" class="parent-panel" hidden>
+    <div class="parent-card" role="dialog" aria-modal="true" aria-labelledby="parentTitle">
+      <button id="parentClose" class="parent-close" aria-label="Tutup">✕</button>
+      <h2 id="parentTitle">Sudut Orang Tua</h2>
+      <p class="parent-sub">Pengaturan suara Gugu Gaga. Sesi bermain yang disarankan: ±10–15 menit, didampingi orang tua — berhenti kapan pun si kecil mau.</p>
+
+      <div class="parent-row">
+        <span class="parent-row-label">Musik latar</span>
+        <button id="musicToggle" class="switch" role="switch" aria-checked="true"><span class="knob"></span></button>
+      </div>
+      <div class="parent-row">
+        <span class="parent-row-label">Efek suara</span>
+        <button id="sfxToggle" class="switch" role="switch" aria-checked="true"><span class="knob"></span></button>
+      </div>
+      <div class="parent-row">
+        <span class="parent-row-label">Suara guru (huruf & benda)</span>
+        <button id="voiceToggle" class="switch" role="switch" aria-checked="true"><span class="knob"></span></button>
+      </div>
+      <div class="parent-row parent-row-col">
+        <span class="parent-row-label">Volume</span>
+        <input id="volumeSlider" type="range" min="0" max="100" value="80" aria-label="Volume">
+      </div>
+      <div class="parent-row">
+        <span class="parent-row-label">Kecepatan suara guru</span>
+        <span class="speed-group" role="group" aria-label="Kecepatan suara">
+          <button id="speedSlow" class="speed-btn">Pelan</button>
+          <button id="speedNormal" class="speed-btn is-on">Normal</button>
+        </span>
+      </div>
+
+      <button id="menuBtn" class="parent-menu-btn">⌂ &nbsp;Kembali ke menu</button>
+      <p class="parent-foot">Panel ini hanya terbuka setelah ⚙ ditahan 2 detik, agar tidak mudah terpicu si kecil.</p>
+    </div>
+  </div>
+
+  <noscript><p style="padding:2rem;font-family:sans-serif;text-align:center">Gugu Gaga membutuhkan JavaScript untuk bermain. Mohon aktifkan.</p></noscript>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
