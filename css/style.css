@@ -544,6 +544,13 @@ body{
 }
 
 
+.stage-home-btn{
+  position:absolute;left:calc(12px + env(safe-area-inset-left));top:calc(12px + var(--safe-t));
+  width:64px;height:64px;border-radius:50%;border:4px solid #fff;background:#FFD93D;
+  display:grid;place-items:center;cursor:pointer;z-index:85;touch-action:manipulation;
+  box-shadow:0 8px 20px rgba(80,55,40,.25);transition:transform .15s;
+}
+.stage-home-btn:active{transform:scale(.9)}
 /* main-menu back button on Phoebi's start screen + rocket decor */
 .main-menu-btn{
   position:absolute;left:calc(12px + env(safe-area-inset-left));top:calc(12px + var(--safe-t));
