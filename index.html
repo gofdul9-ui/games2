@@ -4,13 +4,59 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#9fe3ff">
-<meta name="description" content="Phoebi Chubi – My Little World: a gentle tap-and-swipe sensory play world for toddlers aged 1–2.">
-<title>Phoebi Chubi – My Little World</title>
+<meta name="description" content="Menu Dunia Bermain Balita: Toddler Sensory World bersama Phoebi Chubi dan My First Alphabet World bersama Gugu Gaga.">
+<title>Dunia Bermain Balita – Sensory &amp; Alphabet</title>
 <link rel="icon" href="assets/phoebi/senang.png">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 <div id="app">
+
+  <!-- ============ MAIN MENU: CHOOSE A WORLD ============ -->
+  <section id="worldMenu" class="world-menu" aria-label="Menu awal — pilih dunia bermain">
+    <div class="world-menu-sky" aria-hidden="true">
+      <span class="wm-cloud wm-c1"></span>
+      <span class="wm-cloud wm-c2"></span>
+      <span class="wm-cloud wm-c3"></span>
+      <span class="wm-star wm-s1">★</span>
+      <span class="wm-star wm-s2">★</span>
+      <span class="wm-star wm-s3">★</span>
+      <span class="wm-balloon wm-b1"></span>
+      <span class="wm-balloon wm-b2"></span>
+    </div>
+
+    <div class="world-menu-inner">
+      <p class="world-menu-pill">✦ Untuk si kecil usia 1–2 tahun ✦</p>
+      <h1 class="world-menu-title" aria-label="Pilih dunia bermain">
+        <span style="--d:0s">P</span><span style="--d:.05s">i</span><span style="--d:.1s">l</span><span style="--d:.15s">i</span><span style="--d:.2s">h</span><span class="sp"></span><span style="--d:.25s">D</span><span style="--d:.3s">u</span><span style="--d:.35s">n</span><span style="--d:.4s">i</span><span style="--d:.45s">a</span><span class="sp"></span><span style="--d:.5s">B</span><span style="--d:.55s">e</span><span style="--d:.6s">r</span><span style="--d:.65s">m</span><span style="--d:.7s">a</span><span style="--d:.75s">i</span><span style="--d:.8s">n</span><span style="--d:.85s">!</span>
+      </h1>
+      <p class="world-menu-subtitle">Sentuh satu gambar besar untuk mulai bermain</p>
+
+      <div class="world-cards">
+        <button id="openSensoryBtn" class="world-card world-card-sensory" type="button" aria-label="Buka Toddler Sensory World">
+          <span class="world-card-img"><img src="assets/phoebi/senang.png" alt="Phoebi Chubi" draggable="false"></span>
+          <span class="world-card-text">
+            <span class="world-card-kicker">Phoebi Chubi</span>
+            <span class="world-card-title">Toddler<br>Sensory World</span>
+            <span class="world-card-sub">Sentuh, geser &amp; dengarkan bunyi seru</span>
+          </span>
+          <span class="world-card-play" aria-hidden="true">▶</span>
+        </button>
+
+        <a id="openAlphabetLink" class="world-card world-card-alphabet" href="gugu-gaga/" aria-label="Buka My First Alphabet World">
+          <span class="world-card-img"><img src="gugu-gaga/assets/mascot/senang.png" alt="Gugu Gaga" draggable="false"></span>
+          <span class="world-card-text">
+            <span class="world-card-kicker">Gugu Gaga</span>
+            <span class="world-card-title">My First<br>Alphabet World</span>
+            <span class="world-card-sub">Huruf A–Z &amp; vokal AIUEO</span>
+          </span>
+          <span class="world-card-badge" aria-hidden="true">Aa</span>
+        </a>
+      </div>
+    </div>
+
+    <p class="world-menu-parent">Untuk orang tua: setelah masuk ke salah satu dunia, tahan ⚙ di pojok kanan atas selama 2 detik untuk pengaturan.</p>
+  </section>
 
   <!-- ============ START / MENU SCREEN ============ -->
   <div id="startScreen" class="start-screen">
@@ -120,11 +166,12 @@
       </div>
 
       <button id="menuBtn" class="parent-menu-btn">⌂ &nbsp;Back to menu</button>
+      <a class="parent-menu-btn" href="gugu-gaga/" style="display:block;text-align:center;text-decoration:none;margin-top:10px">Aa &nbsp;Open Gugu Gaga — Alphabet AIUEO</a>
       <p class="parent-foot">Tip: this panel opens only after holding ⚙ for 2 seconds, so little hands can’t reach it by accident.</p>
     </div>
   </div>
 
-  <noscript><p style="padding:2rem;font-family:sans-serif;text-align:center">Phoebi Chubi needs JavaScript to play. Please enable it.</p></noscript>
+  <noscript><p style="padding:2rem;font-family:sans-serif;text-align:center">Dunia Bermain Balita needs JavaScript to play. Please enable it. You can still open <a href="gugu-gaga/">My First Alphabet World</a>.</p></noscript>
 </div>
 
 <script src="js/audio.js"></script>

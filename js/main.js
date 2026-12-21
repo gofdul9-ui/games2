@@ -1016,7 +1016,7 @@
 
   document.getElementById('menuBtn').addEventListener('click', function () {
     closeParent();
-    showStartScreen();
+    showWorldMenu();
   });
 
   /* ---------------- Start screen ---------------- */
@@ -1024,8 +1024,24 @@
   var startScreen = document.getElementById('startScreen');
   var startPhoebi = document.getElementById('startPhoebi');
   var startImg = startPhoebi.querySelector('img');
+  var worldMenu = document.getElementById('worldMenu');
+  var openSensoryBtn = document.getElementById('openSensoryBtn');
+
+  function showWorldMenu() {
+    if (worldMenu) worldMenu.hidden = false;
+    startScreen.hidden = true;
+    startScreen.classList.remove('is-gone');
+    Audio.pauseForMenu();
+  }
+
+  function hideWorldMenu() {
+    if (!worldMenu || worldMenu.hidden) return;
+    worldMenu.classList.add('is-gone');
+    setTimeout(function () { worldMenu.hidden = true; worldMenu.classList.remove('is-gone'); }, 360);
+  }
 
   function showStartScreen() {
+    if (worldMenu) worldMenu.hidden = true;
     startScreen.hidden = false;
     requestAnimationFrame(function () { startScreen.classList.remove('is-gone'); });
     Audio.pauseForMenu();
@@ -1056,7 +1072,8 @@
     }, 1100);
   });
 
-  document.getElementById('playBtn').addEventListener('click', function () {
+  function enterPhoebiWorld() {
+    hideWorldMenu();
     Audio.resumeFromMenu(); /* creates/resumes the context inside the gesture */
     hideStartScreen();
     if (!started) {
@@ -1069,7 +1086,9 @@
     }
     var r = stage.getBoundingClientRect();
     spawnParticles(r.left + r.width / 2, r.top + r.height * 0.45, { count: 18, chars: ['★', '♥', '♪'], spread: 170 });
-  });
+  }
+  document.getElementById('playBtn').addEventListener('click', enterPhoebiWorld);
+  if (openSensoryBtn) openSensoryBtn.addEventListener('click', enterPhoebiWorld);
 
   /* first-gesture audio unlock (autoplay policy) + no accidental menus */
   document.addEventListener('pointerdown', function () { if (started) Audio.ensure(); }, { passive: true });

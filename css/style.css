@@ -408,3 +408,124 @@ body{
 @media (prefers-reduced-motion:reduce){
   .anim-drift,.anim-drift-slow,.anim-fly,.anim-swim,.anim-swim-r{animation-duration:40s}
 }
+
+
+  /* ---------------- Main menu: choose a world ---------------- */
+
+.world-menu{
+  position:absolute;inset:0;z-index:115;overflow:hidden;
+  display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(180deg,#5fc6ff 0%,#9fe3ff 42%,#d9f6ff 72%,#ffeef7 100%);
+  transition:opacity .35s ease,transform .35s ease;
+}
+.world-menu[hidden]{display:none}
+.world-menu.is-gone{opacity:0;transform:scale(1.03);pointer-events:none}
+.world-menu-sky{position:absolute;inset:0;pointer-events:none}
+.wm-cloud{
+  position:absolute;background:#fff;border-radius:999px;opacity:.94;
+  box-shadow:24px -11px 0 4px #fff,-24px -7px 0 2px #fff;
+}
+.wm-cloud.wm-c1{width:92px;height:28px;top:9%;left:9%;animation:drift 13s ease-in-out infinite}
+.wm-cloud.wm-c2{width:66px;height:21px;top:18%;right:12%;animation:driftSlow 17s ease-in-out infinite}
+.wm-cloud.wm-c3{width:112px;height:32px;bottom:13%;left:5%;animation:drift 19s ease-in-out infinite;opacity:.72}
+.wm-star{position:absolute;color:#ffd93d;text-shadow:0 0 14px rgba(255,217,61,.95);animation:twinkle 2.3s ease-in-out infinite}
+.wm-star.wm-s1{font-size:34px;top:12%;right:23%}
+.wm-star.wm-s2{font-size:22px;top:27%;left:18%;animation-delay:.7s}
+.wm-star.wm-s3{font-size:27px;bottom:24%;right:9%;animation-delay:1.1s}
+.wm-balloon{
+  position:absolute;width:44px;height:56px;border-radius:50% 50% 50% 50%/55% 55% 45% 45%;
+  opacity:.92;animation:floaty 4.2s ease-in-out infinite;
+  box-shadow:inset -8px -10px 0 rgba(255,255,255,.18);
+}
+.wm-balloon::after{
+  content:"";position:absolute;left:50%;top:100%;width:2px;height:42px;
+  background:rgba(91,58,41,.45);transform:translateX(-50%);
+}
+.wm-balloon.wm-b1{background:#ff8fab;top:20%;left:5%}
+.wm-balloon.wm-b2{background:#ffd93d;top:10%;right:6%;animation-delay:1.2s}
+
+.world-menu-inner{
+  position:relative;z-index:2;width:min(980px,100%);
+  padding:calc(16px + var(--safe-t)) 18px calc(46px + var(--safe-b));
+  display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;
+  max-height:100%;overflow:hidden;
+}
+.world-menu-pill{
+  background:rgba(255,255,255,.88);color:#c05a8a;font-weight:900;letter-spacing:.4px;
+  padding:7px 20px;border-radius:999px;font-size:clamp(13px,3.6vw,18px);
+  box-shadow:0 4px 12px rgba(160,90,140,.18);
+}
+.world-menu-title{
+  font-size:clamp(36px,8.5vw,74px);font-weight:900;letter-spacing:.5px;line-height:1.02;
+  display:flex;flex-wrap:wrap;justify-content:center;
+}
+.world-menu-title span{
+  display:inline-block;color:#fff;
+  text-shadow:0 3px 0 #ff8fab,0 6px 0 #f4a900,0 10px 22px rgba(90,50,120,.28),2px 0 0 #ffb3c7,-2px 0 0 #ffb3c7,0 -2px 0 #ffb3c7;
+  animation:titleBob 2.2s ease-in-out infinite;animation-delay:var(--d,0s);
+}
+.world-menu-title .sp{width:.35em}
+.world-menu-subtitle{font-size:clamp(15px,4vw,22px);color:#6d5545;font-weight:700}
+
+.world-cards{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;
+  width:min(920px,100%);margin-top:8px;
+}
+.world-card{
+  position:relative;min-height:212px;border-radius:38px;
+  border:6px solid rgba(255,255,255,.94);padding:20px;
+  display:flex;align-items:center;gap:16px;text-align:left;cursor:pointer;
+  text-decoration:none;font-family:var(--font);color:var(--ink);
+  box-shadow:0 18px 38px rgba(80,60,140,.22),inset 0 3px 0 rgba(255,255,255,.75);
+  transition:transform .18s cubic-bezier(.34,1.6,.64,1),box-shadow .18s;
+  touch-action:manipulation;-webkit-tap-highlight-color:transparent;overflow:hidden;
+}
+.world-card:hover{transform:translateY(-3px) scale(1.01)}
+.world-card:active{transform:scale(.965)}
+.world-card-sensory{background:linear-gradient(135deg,#ffe3ef 0%,#fff3bf 55%,#c9f7d4 100%)}
+.world-card-alphabet{background:linear-gradient(135deg,#c9f0ff 0%,#e4d7ff 55%,#ffe3bd 100%)}
+.world-card-img{flex:0 0 42%;height:174px;display:flex;align-items:flex-end;justify-content:center;min-width:0}
+.world-card-img img{
+  max-width:100%;max-height:100%;object-fit:contain;
+  filter:drop-shadow(0 12px 20px rgba(80,50,110,.28));
+  animation:floaty 3.2s ease-in-out infinite;pointer-events:none;
+}
+.world-card-alphabet .world-card-img img{animation-delay:.8s}
+.world-card-text{display:flex;flex-direction:column;gap:6px;min-width:0}
+.world-card-kicker{
+  align-self:flex-start;background:rgba(255,255,255,.9);color:#8a5a78;
+  padding:4px 13px;border-radius:999px;font-size:clamp(12px,3vw,16px);font-weight:900;letter-spacing:.4px;
+}
+.world-card-title{font-size:clamp(26px,4.6vw,43px);line-height:1.02;font-weight:900}
+.world-card-sub{font-size:clamp(14px,2.1vw,19px);line-height:1.25;color:#6d5545;font-weight:700}
+.world-card-play,.world-card-badge{
+  position:absolute;right:16px;bottom:16px;width:58px;height:58px;border-radius:50%;
+  display:grid;place-items:center;color:#fff;font-weight:900;
+  box-shadow:0 8px 18px rgba(80,50,110,.28),inset 0 -4px 0 rgba(0,0,0,.12);
+}
+.world-card-play{background:#ff6b9d;font-size:24px;padding-left:4px}
+.world-card-badge{background:#7c5cff;font-size:24px;transform:rotate(-6deg)}
+
+.world-menu-parent{
+  position:absolute;left:0;right:0;bottom:calc(10px + var(--safe-b));z-index:2;
+  text-align:center;font-size:12.5px;color:rgba(91,58,41,.68);
+  font-family:system-ui,sans-serif;padding:0 18px;pointer-events:none;
+}
+
+@media (max-width:720px){
+  .world-cards{grid-template-columns:1fr;gap:14px}
+  .world-card{min-height:168px;padding:16px;border-radius:32px}
+  .world-card-img{flex-basis:38%;height:140px}
+  .world-menu-title{font-size:clamp(32px,11vw,54px)}
+  .world-card-play,.world-card-badge{width:52px;height:52px}
+}
+@media (max-height:560px) and (orientation:landscape){
+  .world-menu-inner{gap:7px;padding-bottom:calc(34px + var(--safe-b))}
+  .world-menu-title{font-size:clamp(28px,6vw,44px)}
+  .world-menu-subtitle{display:none}
+  .world-cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .world-card{min-height:150px}
+  .world-card-img{flex-basis:34%;height:104px}
+  .world-card-play,.world-card-badge{width:46px;height:46px;font-size:19px}
+  .world-menu-parent{display:none}
+}
