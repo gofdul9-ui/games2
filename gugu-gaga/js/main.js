@@ -19,6 +19,7 @@
   var letterCard = $('letterCard'), letterUpper = $('letterUpper'), letterLower = $('letterLower');
   var objectBox = $('objectBox'), objectReact = $('objectReact'), wordPill = $('wordPill');
   var vowelBar = $('vowelBar');
+  var azMenuBtn = $('azMenuBtn'), azMenu = $('azMenu'), azGrid = $('azGrid');
   var homeMascot = $('homeMascot'), sceneMascot = $('sceneMascot');
 
   var state = { mode: 'az', letterIdx: 0, vowelIdx: 0, started: false };
@@ -355,6 +356,8 @@
     document.querySelectorAll('.vowel-btn').forEach(function (b, i) {
       b.classList.toggle('is-active', state.mode === 'vowel' && i === state.vowelIdx);
     });
+    if (azMenuBtn) azMenuBtn.hidden = state.mode !== 'az';
+    if (state.mode === 'az') highlightAzMenu(); else closeAzMenu();
 
     letterCard.classList.remove('is-pop-in'); void letterCard.offsetWidth; letterCard.classList.add('is-pop-in');
     objectBox.classList.remove('is-pop-in'); void objectBox.offsetWidth; objectBox.classList.add('is-pop-in');
@@ -374,7 +377,57 @@
     speakEntry('phrase', 280);
   }
 
+  /* ---------- A-Z quick-jump menu ---------- */
+
+  function buildAzMenu() {
+    if (!azGrid || azGrid.childElementCount === 26) return;
+    LETTERS.forEach(function (e, i) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'az-tile';
+      b.setAttribute('data-letter-idx', String(i));
+      b.setAttribute('aria-label', 'Huruf ' + e.l + ' untuk ' + e.word);
+      b.style.setProperty('--c', e.color);
+      b.innerHTML = '<span class="az-upper">' + e.l + '</span><span class="az-lower">' + e.l.toLowerCase() + '</span>';
+      b.addEventListener('click', function () { jumpToLetter(i); });
+      azGrid.appendChild(b);
+    });
+  }
+
+  function highlightAzMenu() {
+    if (!azGrid) return;
+    Array.prototype.forEach.call(azGrid.children, function (b, i) {
+      b.classList.toggle('is-active', i === state.letterIdx);
+    });
+  }
+
+  function openAzMenu() {
+    if (state.mode !== 'az') return;
+    Audio.ensure();
+    buildAzMenu();
+    highlightAzMenu();
+    azMenu.hidden = false;
+    Audio.playSfx('pop');
+  }
+
+  function closeAzMenu() { if (azMenu) azMenu.hidden = true; }
+
+  function jumpToLetter(i) {
+    Audio.ensure();
+    state.letterIdx = i;
+    Audio.setScene('az');
+    closeAzMenu();
+    Audio.playSfx('whoosh');
+    renderLesson();
+    speakEntry('phrase', 220);
+    var c = centerOf(letterCard);
+    spawnParticles(c.x, c.y, { count: 12, chars: ['★', '♥'], spread: 120 }, $('fxLayer'));
+    mascotReact('letter', sceneMascot);
+    if (navigator.vibrate) navigator.vibrate(12);
+  }
+
   function goHome() {
+    closeAzMenu();
     Audio.stopSpeech();
     lessonScreen.hidden = true;
     homeScreen.hidden = false;
@@ -389,6 +442,8 @@
     homeScreen.hidden = true;
     lessonScreen.hidden = false;
     vowelBar.hidden = mode !== 'vowel';
+    if (azMenuBtn) azMenuBtn.hidden = mode !== 'az';
+    if (mode !== 'az') closeAzMenu();
     if (mode === 'az') Audio.setScene('az');
     else Audio.setScene(currentEntry().theme);
     renderLesson();
@@ -496,6 +551,10 @@
   $('homeBtn').addEventListener('click', goHome);
   $('prevBtn').addEventListener('click', function () { navigate(-1); });
   $('nextBtn').addEventListener('click', function () { navigate(1); });
+  if (azMenuBtn) azMenuBtn.addEventListener('click', openAzMenu);
+  if ($('azCloseBtn')) $('azCloseBtn').addEventListener('click', closeAzMenu);
+  if (azMenu) azMenu.addEventListener('pointerdown', function (e) { if (e.target === azMenu) closeAzMenu(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeAzMenu(); });
   document.querySelectorAll('.vowel-btn').forEach(function (btn) {
     btn.addEventListener('click', function () {
       Audio.ensure();
