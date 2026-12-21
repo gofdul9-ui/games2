@@ -142,9 +142,39 @@
 
   /* ---------- mascot ---------- */
 
-  homeMascot.innerHTML = '<div class="mascot-bob">' + DATA.mascotSVG() + '</div>';
-  sceneMascot.innerHTML = '<div class="mascot-bob">' + DATA.mascotSVG() + '</div>';
+  /* Gugu Gaga's supplied expressions (penguin-costume artwork).
+     Tap cycles her faces; letter/object reactions borrow them briefly. */
+  var MASCOT_DIR = 'assets/mascot/';
+  var MASCOT_EXPR = ['senang', 'terkejut', 'jatuh_cinta', 'malu', 'usil', 'senang', 'terharu', 'ngantuk', 'bingung'];
+  var exprIdx = 0, baseExpr = 'senang', exprTimer = null, lastMascotTap = 0;
+  var loadedMascot = { senang: true };
   var jumpToggle = false;
+
+  function setMascotExpression(name) {
+    var imgs = [homeMascot.querySelector('img'), sceneMascot.querySelector('img')];
+    function apply() {
+      imgs.forEach(function (im) { if (im) im.src = MASCOT_DIR + name + '.png'; });
+    }
+    if (loadedMascot[name]) { apply(); return; }
+    var probe = new Image();
+    probe.onload = function () { loadedMascot[name] = true; apply(); };
+    probe.onerror = function () { /* keep current face — never a broken image */ };
+    probe.src = MASCOT_DIR + name + '.png';
+  }
+
+  function tempExpression(name, ms) {
+    setMascotExpression(name);
+    if (exprTimer) clearTimeout(exprTimer);
+    exprTimer = setTimeout(function () { setMascotExpression(baseExpr); }, ms || 1100);
+  }
+
+  function preloadMascot() {
+    ['terkejut', 'jatuh_cinta', 'malu', 'usil', 'terharu', 'ngantuk', 'bingung'].forEach(function (n) {
+      var im = new Image();
+      im.onload = function () { loadedMascot[n] = true; };
+      im.src = MASCOT_DIR + n + '.png';
+    });
+  }
 
   function mascotReact(kind, fromEl) {
     var wrap = fromEl === sceneMascot ? sceneMascot : homeMascot;
@@ -152,22 +182,55 @@
     if (!inner) return;
     jumpToggle = !jumpToggle;
     restartAnim(inner, jumpToggle ? 'is-jump' : 'is-spin', 750);
+    if (kind === 'letter') tempExpression('jatuh_cinta', 1200);
+    else if (kind === 'object') tempExpression('usil', 900);
     var c = centerOf(wrap);
     var layer = fromEl === sceneMascot ? $('fxLayer') : ensureHomeFx();
     spawnParticles(c.x, c.y - c.h * 0.15, { count: kind === 'letter' ? 8 : 10, chars: ['♥', '★'], spread: 80 }, layer);
   }
 
+  function mascotTap(el) {
+    Audio.ensure();
+    lastMascotTap = Date.now();
+    exprIdx = (exprIdx + 1) % MASCOT_EXPR.length;
+    baseExpr = MASCOT_EXPR[exprIdx];
+    if (exprTimer) { clearTimeout(exprTimer); exprTimer = null; }
+    setMascotExpression(baseExpr);
+    var inner = el.querySelector('.mascot-bob');
+    if (inner) {
+      jumpToggle = !jumpToggle;
+      restartAnim(inner, jumpToggle ? 'is-jump' : 'is-spin', 750);
+    }
+    Audio.playMascotVoice();
+    var c = centerOf(el);
+    var layer = el === sceneMascot ? $('fxLayer') : ensureHomeFx();
+    spawnParticles(c.x, c.y - c.h * 0.1, { count: 12, chars: ['♥', '★'], spread: 90 }, layer);
+    if (navigator.vibrate) navigator.vibrate(14);
+  }
+
   function bindMascot(el) {
     el.addEventListener('pointerdown', function (e) {
       e.preventDefault();
-      Audio.ensure();
-      mascotReact('tap', el);
-      Audio.playMascotVoice();
-      if (navigator.vibrate) navigator.vibrate(14);
+      mascotTap(el);
     });
   }
   bindMascot(homeMascot);
   bindMascot(sceneMascot);
+
+  /* idle life: gentle blink, and an occasional inviting hop (no sound) */
+  setInterval(function () {
+    if (document.hidden) return;
+    document.querySelectorAll('.mascot-bob').forEach(function (b) { restartAnim(b, 'is-blink', 200); });
+  }, 4300);
+  setInterval(function () {
+    if (document.hidden || !state.started) return;
+    if (Date.now() - lastMascotTap > 12000) {
+      var inner = sceneMascot.querySelector('.mascot-bob');
+      if (inner) restartAnim(inner, 'is-jump', 750);
+      tempExpression(Math.random() < 0.5 ? 'terkejut' : 'usil', 1300);
+    }
+  }, 7000);
+  setTimeout(preloadMascot, 1000);
 
   /* ---------- entries & speech ---------- */
 

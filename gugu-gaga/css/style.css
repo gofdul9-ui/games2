@@ -338,3 +338,9 @@ button{font-family:var(--font);cursor:pointer}
 }
 
 @keyframes waveSlide{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+/* supplied mascot artwork (transparent PNG expressions) */
+.mascot-bob{aspect-ratio:600/920}
+.mascot-bob img{width:100%;height:100%;object-fit:contain;display:block;pointer-events:none;filter:drop-shadow(0 10px 16px rgba(60,60,110,.25))}
+.mascot-bob.is-blink{animation:mascotBlink .18s ease-in-out}
+@keyframes mascotBlink{0%,100%{transform:scale(1,1)}50%{transform:scale(1.015,.955)}}

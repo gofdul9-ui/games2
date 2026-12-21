@@ -37,7 +37,7 @@ The teacher's voice is a real recorded warm Indonesian voice, one clip per lette
 
 | Already recorded | Spoken by device TTS (id-ID) for now |
 |---|---|
-| a, b, d, f, g, i, o, u, vowel-e | c, e (A–Z mode), h, j, k, l, m, n, p, q, r, s, t, v, w, x, y, z |
+| a, b, c, d, e, f, g, h, i, j, k, l, m, n, o, p, q, u, vowel-e | r, s, t, v, w, x, y, z (next recording round) |
 
 The audio manager probes each clip lazily and caches the result; a missing or failed clip
 falls back automatically to the Web Speech API (`id-ID`, rate set in the Parent Corner),
@@ -67,7 +67,9 @@ Settings persist on the device. Suggested gentle session: ±10–15 minutes toge
 - Data (`js/data.js`) is kept separate from UI logic (`js/main.js`) and from the single
   central audio manager (`js/audio.js`): music, SFX, ambience, mascot voice and
   voice-over all live there. Audio starts only after the first gesture.
-- All 28 illustrations + the mascot are inline SVG drawn in code — zero image downloads.
+- All 28 object illustrations are inline SVG drawn in code. Gugu Gaga herself is the
+  supplied penguin-costume sticker artwork (`assets/mascot/`, transparent PNGs,
+  lazy-loaded expressions).
 - Pointer Events for tap/swipe; huge touch targets; responsive phone/tablet/desktop.
 
 ```
@@ -77,5 +79,6 @@ gugu-gaga/
   js/data.js        alphabet & vowel data + all SVG art + mascot
   js/audio.js       central audio manager (music/SFX/ambient/voice/TTS)
   js/main.js        state machine, tap & swipe engine, particles
-  assets/voice/     recorded letter clips (a, b, d, f, g, i, o, u, vowel-e)
+  assets/voice/     recorded letter clips (a–q, u, vowel-e)
+  assets/mascot/    Gugu Gaga expression PNGs
 ```
