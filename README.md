@@ -95,7 +95,7 @@ Made with love for little explorers. 💛
 
 A second toddler game lives at the **`/gugu-gaga/`** route: alphabet A–Z and vowels AIUEO
 through tap-and-swipe play, with a mascot, recorded Indonesian voice-over clips and
-per-world music. See [`gugu-gaga/README.md`](gugu-gaga/README.md). The repo-root main menu opens both worlds with one giant tap. Inside
+per-world music. See [`gugu-gaga/README.md`](gugu-gaga/README.md). The repo-root main menu opens all worlds with one giant tap. Inside
 Phoebi Chubi, Gugu Gaga is also reachable from the Parent Corner (hold ⚙ for 2 seconds);
 inside Gugu Gaga, grown-ups can return to the main menu from its Parent Corner — so
 little hands can't wander off by accident.
@@ -106,3 +106,10 @@ A third toddler game lives at the **`/little-musician/`** route: a free-play
 tap-and-swipe music playground with a little piano, happy drums, a rainbow xylophone,
 a magical music garden and a dance world — every touch plays real musical notes.
 See [`little-musician/README.md`](little-musician/README.md).
+
+## Also: Little Weather Wonder – Goo Goo Gaga's Magical Weather World
+
+A fourth toddler game lives at the **`/little-weather-wonder/`** route: Goo Goo Gaga's
+magical weather and nature sensory playground — sunny, rainy, windy, rainbow and night
+worlds, with Indonesian narration and gentle weather sounds. Every touch is a little
+discovery. See [`little-weather-wonder/README.md`](little-weather-wonder/README.md).
