@@ -3,9 +3,10 @@
 A gentle **tap-and-swipe sensory play world** made for toddlers aged **1–2 years (12–24 months)**.
 No scores, no timers, no levels, no failing — every touch makes something lovely happen.
 
-The repository opens on a toddler-friendly **main menu** with two giant choices:
-**Toddler Sensory World** (Phoebi Chubi, on this page) and **My First Alphabet World**
-(Gugu Gaga, at `/gugu-gaga/`). Grown-ups can return to that menu from either game's
+The repository opens on a toddler-friendly **main menu** with three giant choices:
+**Toddler Sensory World** (Phoebi Chubi, on this page), **My First Alphabet World**
+(Gugu Gaga, at `/gugu-gaga/`) and **Little Musician** (Phoebi Chubi's Musical
+Playground, at `/little-musician/`). Grown-ups can return to that menu from any game's
 Parent Corner (hold ⚙ for 2 seconds).
 
 ![Phoebi Chubi](assets/phoebi/senang.png)
@@ -98,3 +99,10 @@ per-world music. See [`gugu-gaga/README.md`](gugu-gaga/README.md). The repo-root
 Phoebi Chubi, Gugu Gaga is also reachable from the Parent Corner (hold ⚙ for 2 seconds);
 inside Gugu Gaga, grown-ups can return to the main menu from its Parent Corner — so
 little hands can't wander off by accident.
+
+## Also: Little Musician – Phoebi Chubi's Musical Playground
+
+A third toddler game lives at the **`/little-musician/`** route: a free-play
+tap-and-swipe music playground with a little piano, happy drums, a rainbow xylophone,
+a magical music garden and a dance world — every touch plays real musical notes.
+See [`little-musician/README.md`](little-musician/README.md).

@@ -445,7 +445,7 @@ body{
 .wm-balloon.wm-b2{background:#ffd93d;top:10%;right:6%;animation-delay:1.2s}
 
 .world-menu-inner{
-  position:relative;z-index:2;width:min(980px,100%);
+  position:relative;z-index:2;width:min(1180px,100%);
   padding:calc(16px + var(--safe-t)) 18px calc(46px + var(--safe-b));
   display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;
   max-height:100%;overflow:hidden;
@@ -468,8 +468,8 @@ body{
 .world-menu-subtitle{font-size:clamp(15px,4vw,22px);color:#6d5545;font-weight:700}
 
 .world-cards{
-  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;
-  width:min(920px,100%);margin-top:8px;
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;
+  width:min(1180px,100%);margin-top:8px;
 }
 .world-card{
   position:relative;min-height:212px;border-radius:38px;
@@ -484,7 +484,9 @@ body{
 .world-card:active{transform:scale(.965)}
 .world-card-sensory{background:linear-gradient(135deg,#ffe3ef 0%,#fff3bf 55%,#c9f7d4 100%)}
 .world-card-alphabet{background:linear-gradient(135deg,#c9f0ff 0%,#e4d7ff 55%,#ffe3bd 100%)}
-.world-card-img{flex:0 0 42%;height:174px;display:flex;align-items:flex-end;justify-content:center;min-width:0}
+.world-card-music{background:linear-gradient(135deg,#ffe3f1 0%,#d6f3ff 55%,#fff3bf 100%)}
+.world-card-badge-music{background:#ff6b9d;font-size:30px}
+.world-card-img{flex:0 0 38%;height:176px;display:flex;align-items:flex-end;justify-content:center;min-width:0}
 .world-card-img img{
   max-width:100%;max-height:100%;object-fit:contain;
   filter:drop-shadow(0 12px 20px rgba(80,50,110,.28));
@@ -496,7 +498,7 @@ body{
   align-self:flex-start;background:rgba(255,255,255,.9);color:#8a5a78;
   padding:4px 13px;border-radius:999px;font-size:clamp(12px,3vw,16px);font-weight:900;letter-spacing:.4px;
 }
-.world-card-title{font-size:clamp(26px,4.6vw,43px);line-height:1.02;font-weight:900}
+.world-card-title{font-size:clamp(24px,3.6vw,38px);line-height:1.02;font-weight:900}
 .world-card-sub{font-size:clamp(14px,2.1vw,19px);line-height:1.25;color:#6d5545;font-weight:700}
 .world-card-play,.world-card-badge{
   position:absolute;right:16px;bottom:16px;width:58px;height:58px;border-radius:50%;
@@ -514,8 +516,8 @@ body{
 
 @media (max-width:720px){
   .world-cards{grid-template-columns:1fr;gap:14px}
-  .world-card{min-height:168px;padding:16px;border-radius:32px}
-  .world-card-img{flex-basis:38%;height:140px}
+  .world-card{min-height:138px;padding:16px;border-radius:32px}
+  .world-card-img{flex-basis:34%;height:112px}
   .world-menu-title{font-size:clamp(32px,11vw,54px)}
   .world-card-play,.world-card-badge{width:52px;height:52px}
 }
@@ -523,9 +525,20 @@ body{
   .world-menu-inner{gap:7px;padding-bottom:calc(34px + var(--safe-b))}
   .world-menu-title{font-size:clamp(28px,6vw,44px)}
   .world-menu-subtitle{display:none}
-  .world-cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-  .world-card{min-height:150px}
-  .world-card-img{flex-basis:34%;height:104px}
+  .world-cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+  .world-card{min-height:132px;padding:12px;gap:10px}
+  .world-card-img{flex-basis:34%;height:96px}
   .world-card-play,.world-card-badge{width:46px;height:46px;font-size:19px}
   .world-menu-parent{display:none}
+}
+
+@media (min-width:721px) and (max-width:1080px){
+  .world-card{padding:16px;gap:12px}
+  .world-card-img{flex-basis:36%;height:150px}
+  .world-card-title{font-size:clamp(22px,3.4vw,32px)}
+}
+@media (max-height:700px) and (orientation:portrait){
+  .world-menu-subtitle{display:none}
+  .world-card{min-height:124px}
+  .world-card-img{height:100px}
 }
