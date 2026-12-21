@@ -14,6 +14,7 @@
 
   <!-- ============ HOME SCREEN ============ -->
   <section id="homeScreen" class="screen home-screen">
+    <a class="round-btn home-main-btn" href="../" aria-label="Kembali ke Menu Utama"><svg viewBox="0 0 48 48" width="34" height="34"><path d="M8 22 L24 7 L40 22 V39 a3 3 0 0 1 -3 3 H28 V30 h-8 v12 H11 a3 3 0 0 1 -3 -3Z" fill="#fff" stroke="#1D4ED8" stroke-width="2.4" stroke-linejoin="round"/></svg></a>
     <div class="home-decor" id="homeDecor" aria-hidden="true"></div>
 
     <div class="home-inner">
@@ -91,6 +92,16 @@
         <h2 id="azMenuTitle">Pilih Huruf</h2>
         <p class="az-sub">Sentuh satu huruf untuk langsung bermain</p>
         <div id="azGrid" class="az-grid" role="group" aria-label="Huruf A sampai Z"></div>
+        <button id="azBoardBtn" class="az-board-btn" type="button">👀 &nbsp;Lihat Papan Huruf A–Z</button>
+      </div>
+    </div>
+    <!-- Alphabet board: all letters big, no objects — tap hears the full phrase -->
+    <div id="azBoard" class="az-menu az-board" hidden role="dialog" aria-modal="true" aria-labelledby="azBoardTitle">
+      <div class="az-panel">
+        <button id="azBoardClose" class="az-close" aria-label="Tutup papan huruf">✕</button>
+        <h2 id="azBoardTitle">Papan Huruf A–Z</h2>
+        <p class="az-sub">Semua huruf besar — sentuh hurufnya, dengarkan bunyinya!</p>
+        <div id="azBoardGrid" class="az-grid az-board-grid" role="group" aria-label="Papan huruf A sampai Z"></div>
       </div>
     </div>
   </section>

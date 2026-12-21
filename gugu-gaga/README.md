@@ -16,6 +16,9 @@ Only two gestures exist: **tap** and **swipe**.
   in any order, any number of times. No scores, no timers, no wrong answers.
 - **Tap the big “Aa” button** → the **Pilih Huruf** menu shows all letters A–Z at once;
   tap any letter to jump straight to it — no need to go next-next-next.
+- **👀 Lihat Papan Huruf A–Z** (inside that menu) → a pure alphabet board: all 26 big
+  letters with no object pictures; tap a letter to hear its full recorded phrase
+  while the letter itself bounces and lights up.
 
 ### Two modes from the home screen
 

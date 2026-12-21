@@ -494,7 +494,7 @@
 
   setInterval(function () {
     if (document.hidden || !started || mode !== 'play' || currentWorld === 'dance') return;
-    if (Date.now() - lastInteraction > 14000) restartAnim(phoebiBody, 'is-jump');
+    if (Date.now() - lastInteraction > 9000) restartAnim(phoebiBody, 'is-jump');
   }, 5000);
 
   /* ---------------- boot ---------------- */
