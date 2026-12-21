@@ -14,6 +14,8 @@ Only two gestures exist: **tap** and **swipe**.
 - **Tap the picture** → hear its name again (*"Apel!"*).
 - **Swipe left / right** (or use the huge arrows) → move through the alphabet, freely,
   in any order, any number of times. No scores, no timers, no wrong answers.
+- **Tap the big “Aa” button** → the **Pilih Huruf** menu shows all letters A–Z at once;
+  tap any letter to jump straight to it — no need to go next-next-next.
 
 ### Two modes from the home screen
 
