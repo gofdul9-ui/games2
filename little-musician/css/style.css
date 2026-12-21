@@ -373,5 +373,6 @@ body{
 
 /* home back-to-main-menu button + instrument safe zones (mascot never covers notes) */
 .home-main-btn{left:calc(12px + env(safe-area-inset-left));top:calc(10px + var(--safe-t));width:64px;height:64px;background:#FFD93D;z-index:30}
-.world-piano .piano-world{left:max(92px,13%);right:3%}
-.world-xylophone .xylo-world{left:max(92px,15%);right:4%}
+.world-piano .piano-world{left:max(72px,12%);right:3%}
+.world-xylophone .xylo-world{left:max(72px,13%);right:4%}
+.world-piano .phoebi-wrap,.world-xylophone .phoebi-wrap{pointer-events:none}

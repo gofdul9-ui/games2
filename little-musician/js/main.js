@@ -299,14 +299,43 @@
     return true;
   }
 
+  function elementFromGeometry(x, y) {
+    var els = playLayer.querySelectorAll('[data-trigger]');
+    var best = null, bestArea = Infinity;
+    for (var i = 0; i < els.length; i++) {
+      var r = els[i].getBoundingClientRect();
+      if (r.width > 0 && r.height > 0 && x >= r.left && x <= r.right && y >= r.top && y <= r.bottom) {
+        var area = r.width * r.height;
+        if (area < bestArea) { bestArea = area; best = els[i]; }
+      }
+    }
+    return best;
+  }
+
   function triggerTarget(e) {
     var el = null;
-    if (e.pointerType && e.pointerType !== 'mouse' && document.elementFromPoint && typeof e.clientX === 'number' && typeof e.clientY === 'number') {
-      try {
-        var fp = document.elementFromPoint(e.clientX, e.clientY);
-        if (fp && fp.closest) el = fp.closest('[data-trigger]');
-      } catch (err) {}
+    if (typeof e.clientX === 'number' && typeof e.clientY === 'number') {
+      /* 1) own geometry hit-test — reliable during glissando even when the
+            browser's implicit pointer capture freezes elementFromPoint
+            on the first touched key (seen on touch devices) */
+      el = elementFromGeometry(e.clientX, e.clientY);
+      /* 2) full stacking hit-test, skipping overlays without triggers */
+      if (!el && document.elementsFromPoint) {
+        try {
+          var pts = document.elementsFromPoint(e.clientX, e.clientY);
+          for (var i = 0; i < pts.length && !el; i++) {
+            if (pts[i].closest) el = pts[i].closest('[data-trigger]');
+          }
+        } catch (err) {}
+      }
+      if (!el && document.elementFromPoint) {
+        try {
+          var fp = document.elementFromPoint(e.clientX, e.clientY);
+          if (fp && fp.closest) el = fp.closest('[data-trigger]');
+        } catch (err) {}
+      }
     }
+    /* 3) fallback: whatever actually received the event */
     if (!el && e.target && e.target.closest) el = e.target.closest('[data-trigger]');
     return el;
   }

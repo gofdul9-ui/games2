@@ -12,7 +12,7 @@
 
   var MASCOT_URL = 'https://www.myinstants.com/media/sounds/phoebechubby.mp3';
   var SETTINGS_KEY = 'little-musician-settings-v1';
-  var MAX_VOICES = 18;
+  var MAX_VOICES = 36;
 
   function midiHz(m) { return 440 * Math.pow(2, (m - 69) / 12); }
   function clamp(v, lo, hi) { return Math.min(hi, Math.max(lo, v)); }
@@ -188,7 +188,9 @@
     if (counted) {
       this.activeVoices++;
       var self = this, done = false;
-      osc.onended = function () { if (!done) { done = true; self.activeVoices--; } };
+      var release = function () { if (!done) { done = true; self.activeVoices = Math.max(0, self.activeVoices - 1); } };
+      osc.onended = release;
+      setTimeout(release, Math.max(60, (o.dur + (o.delay || 0) + 0.25) * 1000));
     }
     osc.start(t); osc.stop(t + o.dur + 0.05);
   };
@@ -214,7 +216,9 @@
     if (counted) {
       this.activeVoices++;
       var self = this, done = false;
-      src.onended = function () { if (!done) { done = true; self.activeVoices--; } };
+      var releaseN = function () { if (!done) { done = true; self.activeVoices = Math.max(0, self.activeVoices - 1); } };
+      src.onended = releaseN;
+      setTimeout(releaseN, Math.max(60, (o.dur + (o.delay || 0) + 0.25) * 1000));
     }
     src.start(t); src.stop(t + o.dur + 0.05);
   };
@@ -273,7 +277,6 @@
     this._tone({ freq: freq, dur: 1.5, type: 'triangle', vol: 0.3, when: t, dest: this.instGain, attack: 0.004, filterFreq: 1700 });
     this._tone({ freq: freq * 2, dur: 0.8, type: 'sine', vol: 0.11, when: t, dest: this.instGain, attack: 0.004 });
     this._tone({ freq: freq * 3, dur: 0.35, type: 'sine', vol: 0.045, when: t, dest: this.instGain, attack: 0.004 });
-    this._tone({ freq: freq * 4, dur: 0.18, type: 'sine', vol: 0.02, when: t, dest: this.instGain, attack: 0.004 });
   };
 
   AudioManager.prototype.playXylophone = function (freq) {
