@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#9fe3ff">
+<meta name="description" content="Little Musician – Phoebi Chubi's Musical Playground: a tap-and-swipe music playground for toddlers aged 1–2. Tap, Play & Make Music!">
+<title>Little Musician – Phoebi Chubi's Musical Playground</title>
+<link rel="icon" href="../assets/phoebi/senang.png">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- ============ HOME SCREEN ============ -->
+  <section id="homeScreen" class="screen home-screen">
+    <div class="home-decor" aria-hidden="true">
+      <span class="home-rainbow"></span>
+      <span class="hd-cloud hd-c1"></span>
+      <span class="hd-cloud hd-c2"></span>
+      <span class="hd-cloud hd-c3"></span>
+      <span class="hd-star hd-s1">★</span>
+      <span class="hd-star hd-s2">★</span>
+      <span class="hd-star hd-s3">★</span>
+      <span class="float-note fn1">♪</span>
+      <span class="float-note fn2">♫</span>
+      <span class="float-note fn3">♩</span>
+      <span class="float-note fn4">♪</span>
+      <span class="float-note fn5">♫</span>
+      <span class="mini-piano"><i></i><i></i><i></i><i></i><i></i></span>
+    </div>
+    <div id="homeFx" class="fx-layer" aria-hidden="true"></div>
+
+    <div class="home-inner">
+      <h1 class="game-title" aria-label="Little Musician">
+        <span style="--d:0s">L</span><span style="--d:.06s">i</span><span style="--d:.12s">t</span><span style="--d:.18s">t</span><span style="--d:.24s">l</span><span style="--d:.3s">e</span><span class="sp"></span><span style="--d:.38s">M</span><span style="--d:.44s">u</span><span style="--d:.5s">s</span><span style="--d:.56s">i</span><span style="--d:.62s">c</span><span style="--d:.68s">i</span><span style="--d:.74s">a</span><span style="--d:.8s">n</span>
+      </h1>
+      <p class="game-subtitle">Phoebi Chubi's Musical Playground</p>
+
+      <div class="home-phoebi" id="homePhoebi" role="button" aria-label="Phoebi Chubi — tap her" tabindex="-1">
+        <img src="../assets/phoebi/senang.png" alt="Phoebi Chubi" draggable="false">
+      </div>
+
+      <nav class="home-nav" aria-label="Choose a music world">
+        <button class="home-nav-btn nav-music" data-open-world="piano" aria-label="Play Music — Little Piano">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 64 48"><rect x="4" y="8" width="56" height="34" rx="8" fill="#fff" stroke="#E56F8A" stroke-width="3"/><g fill="#43506B"><rect x="11" y="8" width="7" height="19" rx="3"/><rect x="23" y="8" width="7" height="19" rx="3"/><rect x="35" y="8" width="7" height="19" rx="3"/><rect x="47" y="8" width="7" height="19" rx="3"/></g><path d="M13 35h4M25 35h4M37 35h4M49 35h4" stroke="#E56F8A" stroke-width="3" stroke-linecap="round"/></svg>
+          </span>
+          <span class="nav-label">Play Music</span>
+          <span class="nav-sub">Little Piano</span>
+        </button>
+
+        <button class="home-nav-btn nav-instruments" data-open-world="drums" aria-label="Instrument World — drums and xylophone">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 64 48"><ellipse cx="20" cy="13" rx="14" ry="5" fill="#FFF2DF" stroke="#E56F2E" stroke-width="3"/><path d="M6 13 L10 34 Q20 39 30 34 L34 13 Q20 18 6 13Z" fill="#FF9F6E" stroke="#E56F2E" stroke-width="3" stroke-linejoin="round"/><rect x="40" y="9" width="20" height="6" rx="3" fill="#FF6B8A"/><rect x="42" y="18" width="16" height="6" rx="3" fill="#FFD93D"/><rect x="44" y="27" width="12" height="6" rx="3" fill="#57C96B"/><path d="M40 40 L54 30" stroke="#8A5A44" stroke-width="3" stroke-linecap="round"/></svg>
+          </span>
+          <span class="nav-label">Instrument World</span>
+          <span class="nav-sub">Drums · Xylophone · Garden</span>
+        </button>
+
+        <button class="home-nav-btn nav-dance" data-open-world="dance" aria-label="Music and Dance">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 64 48"><path d="M26 6l5 10 11 1.5-8 7.5 2 11-10-5.5L16 36l2-11-8-7.5L21 16z" fill="#FFD93D" stroke="#F4A900" stroke-width="3" stroke-linejoin="round"/><path d="M48 10v14M48 10c-4 1.5-6 4-6 7.5M56 6v14M56 6c-4 1.5-6 4-6 7.5" stroke="#FF6B9D" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
+          </span>
+          <span class="nav-label">Music &amp; Dance</span>
+          <span class="nav-sub">Dance with Phoebi</span>
+        </button>
+      </nav>
+
+      <p class="home-tagline">Tap, Play &amp; Make Music!</p>
+    </div>
+  </section>
+
+  <!-- ============ PLAY SCREEN ============ -->
+  <section id="playScreen" class="screen play-screen" hidden>
+    <main id="stage" class="stage world-piano" aria-label="Little Musician play world">
+      <div id="decorLayer" class="decor-layer" aria-hidden="true"></div>
+      <div id="playLayer" class="play-layer"></div>
+      <div id="fxLayer" class="fx-layer" aria-hidden="true"></div>
+    </main>
+
+    <button id="backHomeBtn" class="round-btn home-btn" aria-label="Back to home">
+      <svg viewBox="0 0 48 48" width="34" height="34"><path d="M8 22 L24 7 L40 22 V39 a3 3 0 0 1 -3 3 H28 V30 h-8 v12 H11 a3 3 0 0 1 -3 -3Z" fill="#fff" stroke="#8a5a44" stroke-width="2.4" stroke-linejoin="round"/></svg>
+    </button>
+
+    <!-- Phoebi, always with you (the star dancer in Music & Dance) -->
+    <div id="phoebiWrap" class="phoebi-wrap" role="button" aria-label="Phoebi Chubi" tabindex="-1">
+      <div id="phoebiBody" class="phoebi-body">
+        <img id="phoebiImg" src="../assets/phoebi/senang.png" alt="" draggable="false">
+      </div>
+    </div>
+
+    <nav id="dock" class="dock" aria-label="Choose an instrument world">
+      <button class="dock-btn is-active" data-world="piano" aria-label="Little Piano">
+        <span class="dock-icon-slot"></span><span>Piano</span>
+      </button>
+      <button class="dock-btn" data-world="drums" aria-label="Happy Drums">
+        <span class="dock-icon-slot"></span><span>Drums</span>
+      </button>
+      <button class="dock-btn" data-world="xylophone" aria-label="Rainbow Xylophone">
+        <span class="dock-icon-slot"></span><span>Xylo</span>
+      </button>
+      <button class="dock-btn" data-world="garden" aria-label="Magical Music Garden">
+        <span class="dock-icon-slot"></span><span>Garden</span>
+      </button>
+      <button class="dock-btn" data-world="dance" aria-label="Music and Dance">
+        <span class="dock-icon-slot"></span><span>Dance</span>
+      </button>
+    </nav>
+  </section>
+
+  <!-- Parent Corner trigger: tiny corner gear, hold 2 seconds -->
+  <button id="parentBtn" class="parent-btn" aria-label="Parent corner — press and hold">
+    <span>⚙</span>
+    <svg class="hold-ring" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="19"/></svg>
+  </button>
+
+  <!-- ============ PARENT CORNER ============ -->
+  <div id="parentPanel" class="parent-panel" hidden>
+    <div class="parent-card" role="dialog" aria-modal="true" aria-labelledby="parentTitle">
+      <button id="parentClose" class="parent-close" aria-label="Close parent corner">✕</button>
+      <h2 id="parentTitle">Parent Corner</h2>
+      <p class="parent-sub">Little Musician sound settings. Sounds start after the first tap, as browsers require. A gentle ±10–15 minute session together is lovely.</p>
+
+      <div class="parent-row parent-row-col">
+        <span class="parent-row-label">Master volume</span>
+        <input id="masterVol" type="range" min="0" max="100" value="85" aria-label="Master volume">
+      </div>
+      <div class="parent-row parent-row-col">
+        <span class="parent-row-label">Background music volume</span>
+        <input id="musicVol" type="range" min="0" max="100" value="75" aria-label="Background music volume">
+      </div>
+      <div class="parent-row parent-row-col">
+        <span class="parent-row-label">Instrument volume</span>
+        <input id="instVol" type="range" min="0" max="100" value="90" aria-label="Instrument volume">
+      </div>
+      <div class="parent-row parent-row-col">
+        <span class="parent-row-label">Sound effects volume</span>
+        <input id="sfxVol" type="range" min="0" max="100" value="90" aria-label="Sound effects volume">
+      </div>
+
+      <div class="parent-row">
+        <span class="parent-row-label">Background music</span>
+        <button id="musicToggle" class="switch" role="switch" aria-checked="true"><span class="knob"></span></button>
+      </div>
+      <div class="parent-row">
+        <span class="parent-row-label">Sound effects &amp; Phoebi's voice</span>
+        <button id="sfxToggle" class="switch" role="switch" aria-checked="true"><span class="knob"></span></button>
+      </div>
+
+      <button id="menuBtn" class="parent-menu-btn">⌂ &nbsp;Return to Little Musician home</button>
+      <a class="parent-menu-btn" href="../" style="display:block;text-align:center;text-decoration:none;margin-top:10px">✦ &nbsp;Open main menu — choose a world</a>
+      <p class="parent-foot">This panel opens only after holding ⚙ for 2 seconds, so little hands can't reach it by accident.</p>
+    </div>
+  </div>
+
+  <noscript><p style="padding:2rem;font-family:sans-serif;text-align:center">Little Musician needs JavaScript to play music. Please enable it.</p></noscript>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
