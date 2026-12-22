@@ -393,14 +393,15 @@
 
   function buildBedroom() {
     var h = '';
+    /* wide bed: both ends stay visible/tappable beside Phoebi */
     h += inst('bed', 'bedroom-bed', 'Tempat tidur', 'bed-trigger',
-      'left:50%;margin-left:-33vmin;bottom:calc(var(--dock-h) + var(--safe-b) + 4px);width:min(66vmin,430px)', art('bob-a', ART.bed()), '');
+      'left:50%;margin-left:-47%;bottom:calc(var(--dock-h) + var(--safe-b) + 4px);width:min(94%,560px)', art('bob-a', ART.bed()), '');
     h += inst('nightlamp', 'bedroom-lamp', 'Lampu tidur', 'lamp-trigger nightlamp-trigger',
       'right:5%;top:36%;width:min(18vmin,115px)', art('sway-a', ART.lamp()), '');
     h += inst('book', 'bedroom-book', 'Buku cerita', 'book-trigger',
       'left:6%;top:30%;width:min(24vmin,150px)', art('float-a', BOOK_SVG), '');
     h += inst('teddy', 'bedroom-teddy', 'Boneka beruang', 'teddy-trigger',
-      'right:20%;bottom:calc(var(--dock-h) + var(--safe-b) + 62px);width:min(17vmin,108px)', art('bob-b', ART.teddy()), '');
+      'right:7%;bottom:calc(var(--dock-h) + var(--safe-b) + 11vmin);width:min(17vmin,108px)', art('bob-b', ART.teddy()), '');
     return h;
   }
 
@@ -412,12 +413,16 @@
       'left:17%;top:14%;width:min(16vmin,102px)', art('float-a', ART.balloon('#FF6B9D')), 'data-float="0"');
     h += inst('balloon', 'play-balloon-2', 'Balon', 'balloon-trigger',
       'right:9%;top:10%;width:min(14vmin,90px)', art('float-b', ART.balloon('#3FB8CC')), 'data-float="0"');
+    /* stacking tower on the left, clear of Phoebi in portrait phones
+       (she stands centre-frame and would hide centre-low toys) */
+    /* tower grows from the ball's actual height so it stacks cleanly
+       at every screen size */
     h += inst('block', 'play-block-1', 'Balok A', 'block-trigger',
-      'left:33%;bottom:calc(var(--dock-h) + var(--safe-b) + 58px);width:min(15vmin,96px)', art('bob-a', ART.block('A', '#FF6B6B')), 'data-idx="0"');
+      'left:5%;bottom:calc(var(--dock-h) + var(--safe-b) + 22px + min(24vmin,152px));width:min(15vmin,96px)', art('bob-a', ART.block('A', '#FF6B6B')), 'data-idx="0"');
     h += inst('block', 'play-block-2', 'Balok B', 'block-trigger',
-      'left:33%;bottom:calc(var(--dock-h) + var(--safe-b) + 116px);width:min(13vmin,84px)', art('bob-b', ART.block('B', '#FFD93D')), 'data-idx="1"');
+      'left:5%;bottom:calc(var(--dock-h) + var(--safe-b) + 18px + min(24vmin,152px) + min(15vmin,96px));width:min(13vmin,84px)', art('bob-b', ART.block('B', '#FFD93D')), 'data-idx="1"');
     h += inst('block', 'play-block-3', 'Balok C', 'block-trigger',
-      'left:49%;bottom:calc(var(--dock-h) + var(--safe-b) + 58px);width:min(15vmin,96px)', art('bob-a', ART.block('C', '#57C96B')), 'data-idx="2"');
+      'left:5%;bottom:calc(var(--dock-h) + var(--safe-b) + 14px + min(24vmin,152px) + min(15vmin,96px) + min(13vmin,84px));width:min(15vmin,96px)', art('bob-a', ART.block('C', '#57C96B')), 'data-idx="2"');
     h += inst('top', 'play-top', 'Gasing', 'top-trigger',
       'left:66%;bottom:calc(var(--dock-h) + var(--safe-b) + 12px);width:min(18vmin,116px)', art('bob-a', ART.top()), '');
     h += inst('xylo', 'play-xylo', 'Xylofon mini', 'xylo-trigger',
@@ -555,7 +560,7 @@
   }
 
   function spawnBubbles(count) {
-    var slots = [[26, 50], [38, 57], [52, 48], [64, 55], [45, 42], [70, 60]];
+    var slots = [[25, 43], [37, 50], [52, 41], [65, 48], [44, 34], [71, 51]];
     for (var i = 0; i < count; i++) {
       var pos = slots[(Math.random() * slots.length) | 0];
       var el = document.createElement('div');
