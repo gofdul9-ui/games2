@@ -113,3 +113,12 @@ A fourth toddler game lives at the **`/little-weather-wonder/`** route: Goo Goo 
 magical weather and nature sensory playground — sunny, rainy, windy, rainbow and night
 worlds, with Indonesian narration and gentle weather sounds. Every touch is a little
 discovery. See [`little-weather-wonder/README.md`](little-weather-wonder/README.md).
+
+## Also: My Little Phoebi – Phoebi Chubi's Virtual Pet World
+
+A fifth toddler game lives at the **`/my-little-phoebi/`** route: Phoebi Chubi's own
+little house with six gentle rooms — living room, kitchen, bathroom, bedroom,
+playroom, and a dress-up corner. Feed her, bathe her, dress her up, play with the
+toys, and help her drift off to sleep with a soft lullaby. Care needs only ever
+drift gently: Phoebi never gets sick or sad, and nothing is ever lost.
+See [`my-little-phoebi/README.md`](my-little-phoebi/README.md).

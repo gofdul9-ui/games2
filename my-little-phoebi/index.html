@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#BAE6FD">
+<meta name="description" content="My Little Phoebi – Phoebi Chubi's Virtual Pet World: rumah boneka virtual Phoebi untuk balita 1–2 tahun. Beri makan, mandi, main, berdandan, dan tidurkan Phoebi di enam ruangan yang lembut.">
+<title>My Little Phoebi – Phoebi Chubi's Virtual Pet World</title>
+<link rel="icon" href="../assets/phoebi/senang.png">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- ============ PLAY SCREEN: Phoebi's house ============ -->
+  <section id="playScreen" class="screen play-screen world-living lamp-on">
+    <h1 class="visually-hidden">My Little Phoebi – Phoebi Chubi's Virtual Pet World</h1>
+
+    <main id="stage" class="stage world-living" aria-label="Rumah Phoebi — enam ruangan bermain">
+      <div id="decorLayer" class="decor-layer" aria-hidden="true"></div>
+      <div id="playLayer" class="play-layer"></div>
+      <div id="fxLayer" class="fx-layer" aria-hidden="true"></div>
+      <div id="roomVeil" class="room-veil" aria-hidden="true"></div>
+    </main>
+
+    <a class="round-btn home-btn" href="../" aria-label="Kembali ke menu utama"><svg viewBox="0 0 48 48" width="34" height="34"><path d="M8 22 L24 7 L40 22 V39 a3 3 0 0 1 -3 3 H28 V30 h-8 v12 H11 a3 3 0 0 1 -3 -3Z" fill="#fff" stroke="#E56F2E" stroke-width="2.4" stroke-linejoin="round"/></svg></a>
+
+    <!-- Phoebi, always with you in every room -->
+    <div id="phoebiWrap" class="phoebi-wrap" role="button" aria-label="Phoebi Chubi — sentuh dia" tabindex="-1">
+      <div id="phoebiBody" class="phoebi-body">
+        <img id="phoebiImg" src="../assets/phoebi/senang.png" alt="" draggable="false">
+        <div id="accHead" class="acc acc-head" aria-hidden="true"></div>
+        <div id="accGlasses" class="acc acc-glasses" aria-hidden="true"></div>
+        <div id="accScarf" class="acc acc-scarf" aria-hidden="true"></div>
+      </div>
+    </div>
+
+    <nav id="dock" class="dock" aria-label="Pilih ruangan rumah Phoebi">
+      <button class="dock-btn is-active" data-world="living" aria-label="Ruang keluarga"><span class="dock-icon-slot"></span><span>Rumah</span></button>
+      <button class="dock-btn" data-world="kitchen" aria-label="Dapur — beri makan"><span class="dock-icon-slot"></span><span>Makan</span></button>
+      <button class="dock-btn" data-world="bath" aria-label="Kamar mandi"><span class="dock-icon-slot"></span><span>Mandi</span></button>
+      <button class="dock-btn" data-world="bedroom" aria-label="Kamar tidur"><span class="dock-icon-slot"></span><span>Tidur</span></button>
+      <button class="dock-btn" data-world="play" aria-label="Ruang main"><span class="dock-icon-slot"></span><span>Main</span></button>
+      <button class="dock-btn" data-world="dress" aria-label="Berdandan dan dekorasi"><span class="dock-icon-slot"></span><span>Gaya</span></button>
+    </nav>
+  </section>
+
+  <!-- Parent Corner trigger: tiny corner gear, hold 2 seconds -->
+  <button id="parentBtn" class="parent-btn" aria-label="Parent corner — tekan dan tahan">
+    <span>⚙</span>
+    <svg class="hold-ring" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="19"/></svg>
+  </button>
+
+  <!-- ============ PARENT CORNER ============ -->
+  <div id="parentPanel" class="parent-panel" hidden>
+    <div class="parent-card" role="dialog" aria-modal="true" aria-labelledby="parentTitle">
+      <button id="parentClose" class="parent-close" aria-label="Tutup parent corner">✕</button>
+      <h2 id="parentTitle">Parent Corner</h2>
+      <p class="parent-sub">Pengaturan suara My Little Phoebi. Suara mulai setelah sentuhan pertama, sesuai aturan browser. Phoebi selalu baik-baik saja — tidak ada skor, tidak ada hukuman, tidak ada yang perlu dikejar.</p>
+
+      <div class="parent-row parent-row-col">
+        <span class="parent-row-label">Master volume</span>
+        <input id="masterVol" type="range" min="0" max="100" value="85" aria-label="Master volume">
+      </div>
+      <div class="parent-row parent-row-col">
+        <span class="parent-row-label">Background music volume</span>
+        <input id="musicVol" type="range" min="0" max="100" value="70" aria-label="Background music volume">
+      </div>
+      <div class="parent-row parent-row-col">
+        <span class="parent-row-label">Sound effects volume</span>
+        <input id="sfxVol" type="range" min="0" max="100" value="85" aria-label="Sound effects volume">
+      </div>
+      <div class="parent-row parent-row-col">
+        <span class="parent-row-label">Phoebi voice &amp; narration volume</span>
+        <input id="voiceVol" type="range" min="0" max="100" value="95" aria-label="Phoebi voice and narration volume">
+      </div>
+
+      <div class="parent-row">
+        <span class="parent-row-label">Background music</span>
+        <button id="musicToggle" class="switch" role="switch" aria-checked="true"><span class="knob"></span></button>
+      </div>
+      <div class="parent-row">
+        <span class="parent-row-label">Sound effects &amp; ambience</span>
+        <button id="sfxToggle" class="switch" role="switch" aria-checked="true"><span class="knob"></span></button>
+      </div>
+      <div class="parent-row">
+        <span class="parent-row-label">Indonesian narration</span>
+        <button id="voiceToggle" class="switch" role="switch" aria-checked="true"><span class="knob"></span></button>
+      </div>
+
+      <button id="muteBtn" class="parent-action-btn">Mute all sound</button>
+      <button id="resetBtn" class="parent-action-btn parent-reset-btn">Reset game progress</button>
+
+      <button id="menuBtn" class="parent-menu-btn">⌂ &nbsp;Back to the living room</button>
+      <a class="parent-menu-btn" href="../" style="display:block;text-align:center;text-decoration:none;margin-top:10px">✦ &nbsp;Open main menu — choose a world</a>
+      <p class="parent-foot">Panel ini hanya terbuka setelah menahan ⚙ selama 2 detik, agar tangan kecil tidak bisa membukanya secara tidak sengaja.</p>
+    </div>
+  </div>
+
+  <noscript><p style="padding:2rem;font-family:sans-serif;text-align:center">My Little Phoebi membutuhkan JavaScript untuk bermain bersama Phoebi. Mohon aktifkan JavaScript.</p></noscript>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
