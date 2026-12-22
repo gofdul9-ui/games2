@@ -186,8 +186,14 @@
   function setExpression(name) {
     if (!phoebiImg) return;
     /* All expression files ship with the game (and are preloaded at boot),
-       so swap faces right away — no waiting on probe images. */
+       so swap faces right away — no waiting on probe images. The onerror
+       guard is belt-and-braces: a bad expression name must never leave
+       Phoebi invisible (that exact typo once hid her after one tap). */
     loadedExpr[name] = true;
+    phoebiImg.onerror = function () {
+      phoebiImg.onerror = null;
+      if (name !== 'senang') phoebiImg.src = EXPR_DIR + 'senang.png';
+    };
     phoebiImg.src = EXPR_DIR + name + '.png';
   }
   function needsExpression() {
@@ -196,7 +202,7 @@
     if (n.energy < 55) return 'ngantuk';
     if (n.hunger < 52) return 'malu';
     if (n.clean < 52) return 'usil';
-    if (n.happiness > 88) return 'tertava';
+    if (n.happiness > 88) return 'tertawa';
     return 'senang';
   }
   function tempExpression(name, ms) {
@@ -289,7 +295,7 @@
     else if (kind === 'spin') { restartAnim(phoebiBody, 'is-spin', 750); }
     else { restartAnim(phoebiBody, 'is-wiggle', 650); }
     if (kind === 'love') tempExpression('jatuh_cinta', 1200);
-    else tempExpression(pick(['tertava', 'terharu', 'usil', 'terkejut']), 1150);
+    else tempExpression(pick(['tertawa', 'terharu', 'usil', 'terkejut']), 1150);
     bumpNeeds({ happiness: 3 });
     var px = typeof x === 'number' ? x : centerOf(phoebiWrap).x;
     var py = typeof y === 'number' ? y : centerOf(phoebiWrap).y;
@@ -517,7 +523,7 @@
 
   function phoebeEat(foodId, sound) {
     restartAnim(phoebiBody, 'is-eating', 750);
-    tempExpression(foodId === 'milk' ? 'terharu' : 'tertava', 1350);
+    tempExpression(foodId === 'milk' ? 'terharu' : 'tertawa', 1350);
     Audio.playSfx(sound === 'gulp' ? 'gulp' : 'chew');
     bumpNeeds({ hunger: 22, happiness: 4 });
     feedCount++;
@@ -642,7 +648,7 @@
       tempExprUntil = 0;
       if (exprTimer) clearTimeout(exprTimer);
       restartAnim(phoebiBody, 'is-jump', 700);
-      tempExpression('tertava', 1200);
+      tempExpression('tertawa', 1200);
       if (!silent) Audio.playSfx('stretch');
       bumpNeeds({ happiness: 2 });
     }
@@ -689,7 +695,7 @@
       restartAnim(el, 'is-hit', 700);
       Audio.playSfx('boing');
       phoebiJump();
-      tempExpression('tertava', 1000);
+      tempExpression('tertawa', 1000);
       toyBump('sofa', { happiness: 3 });
     } else if (kind === 'toybox') {
       restartAnim(el, 'is-hit', 750);
@@ -722,19 +728,19 @@
       restartAnim(el, 'is-hit', 700);
       setShower(!showerOn);
       if (showerOn) Audio.playSfx('splash');
-      tempExpression('tertava', 1100);
+      tempExpression('tertawa', 1100);
     } else if (kind === 'soap') {
       restartAnim(el, 'is-hit', 750);
       Audio.playSfx('splash');
       spawnBubbles(5);
       bumpNeeds({ clean: 10, happiness: 3 });
-      tempExpression('tertava', 1200);
+      tempExpression('tertawa', 1200);
       burstAtElement(el, ['●', '★'], 8, { color: '#BAE6FD' });
     } else if (kind === 'duck') {
       restartAnim(el, 'is-hit', 750);
       Audio.playSfx('squeak');
       bumpNeeds({ clean: 3, happiness: 4 });
-      tempExpression('tertava', 1100);
+      tempExpression('tertawa', 1100);
       burstAtElement(el, ['●', '♪'], 7, { color: '#7DD3FC' });
     } else if (kind === 'towel') {
       restartAnim(el, 'is-hit', 750);
@@ -773,7 +779,7 @@
       restartAnim(el, 'is-bouncing', 950);
       Audio.playSfx('boing');
       toyBump('ball', { happiness: 6 });
-      tempExpression('tertava', 1000);
+      tempExpression('tertawa', 1000);
     } else if (kind === 'balloon') {
       var up = el.getAttribute('data-float') === '1';
       el.setAttribute('data-float', up ? '0' : '1');
@@ -1098,7 +1104,7 @@
     feedCount = 0;
     Audio.playSfx('sparkle');
     burstAtPhoebi(['✦', '★', '♥'], 12);
-    tempExpression('tertava', 1200);
+    tempExpression('tertawa', 1200);
   });
 
   var parentClose = $('parentClose');
