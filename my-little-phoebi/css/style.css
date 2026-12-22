@@ -383,9 +383,12 @@ img { -webkit-user-drag: none; user-select: none; }
   cursor: pointer; touch-action: none;
   -webkit-tap-highlight-color: transparent;
 }
-.phoebi-body { position: relative; animation: breathe 3.4s ease-in-out infinite; transform-origin: 50% 88%; }
+/* Fixed box for every expression (the PNG canvases differ in height:
+   662-783px at 600px wide). Without this, Phoebi would visibly grow or
+   shrink whenever her face changes, and the accessories would jump. */
+.phoebi-body { position: relative; aspect-ratio: 600/738; animation: breathe 3.4s ease-in-out infinite; transform-origin: 50% 88%; }
 .phoebi-body > img {
-  width: 100%; height: auto; display: block;
+  width: 100%; height: 100%; object-fit: contain; display: block;
   filter: drop-shadow(0 10px 10px rgba(90,50,20,.22));
 }
 @keyframes breathe {

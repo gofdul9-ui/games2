@@ -186,8 +186,14 @@
   function setExpression(name) {
     if (!phoebiImg) return;
     /* All expression files ship with the game (and are preloaded at boot),
-       so swap faces right away — no waiting on probe images. */
+       so swap faces right away — no waiting on probe images. The onerror
+       guard is belt-and-braces: a bad expression name must never leave
+       Phoebi invisible (that exact typo once hid her after one tap). */
     loadedExpr[name] = true;
+    phoebiImg.onerror = function () {
+      phoebiImg.onerror = null;
+      if (name !== 'senang') phoebiImg.src = EXPR_DIR + 'senang.png';
+    };
     phoebiImg.src = EXPR_DIR + name + '.png';
   }
   function needsExpression() {
@@ -196,7 +202,7 @@
     if (n.energy < 55) return 'ngantuk';
     if (n.hunger < 52) return 'malu';
     if (n.clean < 52) return 'usil';
-    if (n.happiness > 88) return 'tertava';
+    if (n.happiness > 88) return 'tertawa';
     return 'senang';
   }
   function tempExpression(name, ms) {
@@ -289,7 +295,7 @@
     else if (kind === 'spin') { restartAnim(phoebiBody, 'is-spin', 750); }
     else { restartAnim(phoebiBody, 'is-wiggle', 650); }
     if (kind === 'love') tempExpression('jatuh_cinta', 1200);
-    else tempExpression(pick(['tertava', 'terharu', 'usil', 'terkejut']), 1150);
+    else tempExpression(pick(['tertawa', 'terharu', 'usil', 'terkejut']), 1150);
     bumpNeeds({ happiness: 3 });
     var px = typeof x === 'number' ? x : centerOf(phoebiWrap).x;
     var py = typeof y === 'number' ? y : centerOf(phoebiWrap).y;
@@ -393,14 +399,15 @@
 
   function buildBedroom() {
     var h = '';
+    /* wide bed: both ends stay visible/tappable beside Phoebi */
     h += inst('bed', 'bedroom-bed', 'Tempat tidur', 'bed-trigger',
-      'left:50%;margin-left:-33vmin;bottom:calc(var(--dock-h) + var(--safe-b) + 4px);width:min(66vmin,430px)', art('bob-a', ART.bed()), '');
+      'left:50%;margin-left:-47%;bottom:calc(var(--dock-h) + var(--safe-b) + 4px);width:min(94%,560px)', art('bob-a', ART.bed()), '');
     h += inst('nightlamp', 'bedroom-lamp', 'Lampu tidur', 'lamp-trigger nightlamp-trigger',
       'right:5%;top:36%;width:min(18vmin,115px)', art('sway-a', ART.lamp()), '');
     h += inst('book', 'bedroom-book', 'Buku cerita', 'book-trigger',
       'left:6%;top:30%;width:min(24vmin,150px)', art('float-a', BOOK_SVG), '');
     h += inst('teddy', 'bedroom-teddy', 'Boneka beruang', 'teddy-trigger',
-      'right:20%;bottom:calc(var(--dock-h) + var(--safe-b) + 62px);width:min(17vmin,108px)', art('bob-b', ART.teddy()), '');
+      'right:7%;bottom:calc(var(--dock-h) + var(--safe-b) + 11vmin);width:min(17vmin,108px)', art('bob-b', ART.teddy()), '');
     return h;
   }
 
@@ -412,12 +419,16 @@
       'left:17%;top:14%;width:min(16vmin,102px)', art('float-a', ART.balloon('#FF6B9D')), 'data-float="0"');
     h += inst('balloon', 'play-balloon-2', 'Balon', 'balloon-trigger',
       'right:9%;top:10%;width:min(14vmin,90px)', art('float-b', ART.balloon('#3FB8CC')), 'data-float="0"');
+    /* stacking tower on the left, clear of Phoebi in portrait phones
+       (she stands centre-frame and would hide centre-low toys) */
+    /* tower grows from the ball's actual height so it stacks cleanly
+       at every screen size */
     h += inst('block', 'play-block-1', 'Balok A', 'block-trigger',
-      'left:33%;bottom:calc(var(--dock-h) + var(--safe-b) + 58px);width:min(15vmin,96px)', art('bob-a', ART.block('A', '#FF6B6B')), 'data-idx="0"');
+      'left:5%;bottom:calc(var(--dock-h) + var(--safe-b) + 22px + min(24vmin,152px));width:min(15vmin,96px)', art('bob-a', ART.block('A', '#FF6B6B')), 'data-idx="0"');
     h += inst('block', 'play-block-2', 'Balok B', 'block-trigger',
-      'left:33%;bottom:calc(var(--dock-h) + var(--safe-b) + 116px);width:min(13vmin,84px)', art('bob-b', ART.block('B', '#FFD93D')), 'data-idx="1"');
+      'left:5%;bottom:calc(var(--dock-h) + var(--safe-b) + 18px + min(24vmin,152px) + min(15vmin,96px));width:min(13vmin,84px)', art('bob-b', ART.block('B', '#FFD93D')), 'data-idx="1"');
     h += inst('block', 'play-block-3', 'Balok C', 'block-trigger',
-      'left:49%;bottom:calc(var(--dock-h) + var(--safe-b) + 58px);width:min(15vmin,96px)', art('bob-a', ART.block('C', '#57C96B')), 'data-idx="2"');
+      'left:5%;bottom:calc(var(--dock-h) + var(--safe-b) + 14px + min(24vmin,152px) + min(15vmin,96px) + min(13vmin,84px));width:min(15vmin,96px)', art('bob-a', ART.block('C', '#57C96B')), 'data-idx="2"');
     h += inst('top', 'play-top', 'Gasing', 'top-trigger',
       'left:66%;bottom:calc(var(--dock-h) + var(--safe-b) + 12px);width:min(18vmin,116px)', art('bob-a', ART.top()), '');
     h += inst('xylo', 'play-xylo', 'Xylofon mini', 'xylo-trigger',
@@ -512,7 +523,7 @@
 
   function phoebeEat(foodId, sound) {
     restartAnim(phoebiBody, 'is-eating', 750);
-    tempExpression(foodId === 'milk' ? 'terharu' : 'tertava', 1350);
+    tempExpression(foodId === 'milk' ? 'terharu' : 'tertawa', 1350);
     Audio.playSfx(sound === 'gulp' ? 'gulp' : 'chew');
     bumpNeeds({ hunger: 22, happiness: 4 });
     feedCount++;
@@ -555,7 +566,7 @@
   }
 
   function spawnBubbles(count) {
-    var slots = [[26, 50], [38, 57], [52, 48], [64, 55], [45, 42], [70, 60]];
+    var slots = [[25, 43], [37, 50], [52, 41], [65, 48], [44, 34], [71, 51]];
     for (var i = 0; i < count; i++) {
       var pos = slots[(Math.random() * slots.length) | 0];
       var el = document.createElement('div');
@@ -637,7 +648,7 @@
       tempExprUntil = 0;
       if (exprTimer) clearTimeout(exprTimer);
       restartAnim(phoebiBody, 'is-jump', 700);
-      tempExpression('tertava', 1200);
+      tempExpression('tertawa', 1200);
       if (!silent) Audio.playSfx('stretch');
       bumpNeeds({ happiness: 2 });
     }
@@ -684,7 +695,7 @@
       restartAnim(el, 'is-hit', 700);
       Audio.playSfx('boing');
       phoebiJump();
-      tempExpression('tertava', 1000);
+      tempExpression('tertawa', 1000);
       toyBump('sofa', { happiness: 3 });
     } else if (kind === 'toybox') {
       restartAnim(el, 'is-hit', 750);
@@ -717,19 +728,19 @@
       restartAnim(el, 'is-hit', 700);
       setShower(!showerOn);
       if (showerOn) Audio.playSfx('splash');
-      tempExpression('tertava', 1100);
+      tempExpression('tertawa', 1100);
     } else if (kind === 'soap') {
       restartAnim(el, 'is-hit', 750);
       Audio.playSfx('splash');
       spawnBubbles(5);
       bumpNeeds({ clean: 10, happiness: 3 });
-      tempExpression('tertava', 1200);
+      tempExpression('tertawa', 1200);
       burstAtElement(el, ['●', '★'], 8, { color: '#BAE6FD' });
     } else if (kind === 'duck') {
       restartAnim(el, 'is-hit', 750);
       Audio.playSfx('squeak');
       bumpNeeds({ clean: 3, happiness: 4 });
-      tempExpression('tertava', 1100);
+      tempExpression('tertawa', 1100);
       burstAtElement(el, ['●', '♪'], 7, { color: '#7DD3FC' });
     } else if (kind === 'towel') {
       restartAnim(el, 'is-hit', 750);
@@ -768,7 +779,7 @@
       restartAnim(el, 'is-bouncing', 950);
       Audio.playSfx('boing');
       toyBump('ball', { happiness: 6 });
-      tempExpression('tertava', 1000);
+      tempExpression('tertawa', 1000);
     } else if (kind === 'balloon') {
       var up = el.getAttribute('data-float') === '1';
       el.setAttribute('data-float', up ? '0' : '1');
@@ -1093,7 +1104,7 @@
     feedCount = 0;
     Audio.playSfx('sparkle');
     burstAtPhoebi(['✦', '★', '♥'], 12);
-    tempExpression('tertava', 1200);
+    tempExpression('tertawa', 1200);
   });
 
   var parentClose = $('parentClose');

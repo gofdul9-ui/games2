@@ -42,7 +42,7 @@
     { id: 'carrot',     label: 'Wortel',   sound: 'chew' }
   ];
 
-  var EXPRESSIONS = ['senang', 'tertava', 'jatuh_cinta', 'terkejut', 'usil', 'malu', 'ngantuk', 'terharu', 'bingung'];
+  var EXPRESSIONS = ['senang', 'tertawa', 'jatuh_cinta', 'terkejut', 'usil', 'malu', 'ngantuk', 'terharu', 'bingung'];
 
   var ICONS = {
     living: '<svg viewBox="0 0 48 48" class="pet-icon"><path d="M7 23 L24 8 L41 23 V40 a3 3 0 0 1 -3 3 H29 V31 h-10 v12 H10 a3 3 0 0 1 -3 -3Z" fill="#fff" stroke="#E56F2E" stroke-width="2.4" stroke-linejoin="round"/><circle cx="24" cy="21" r="3" fill="#FFD93D"/></svg>',
