@@ -411,8 +411,12 @@
     this._setDuck(false);
   };
 
-  /* entry: {letter, say, word, clip} · kind: 'phrase' | 'word' */
-  AudioManager.prototype.speak = function (entry, kind) {
+  /* entry: {letter, say, word, clip} · kind: 'phrase' | 'word'
+     onDone (optional) fires once when this utterance finishes —
+     recording ended, TTS ended, or the safety timeout elapsed.
+     It never fires if the speech is interrupted (new phrase or
+     stopSpeech), and it does not fire while voice is disabled. */
+  AudioManager.prototype.speak = function (entry, kind, onDone) {
     var token = ++this.speechToken;
     if ('speechSynthesis' in window) { try { window.speechSynthesis.cancel(); } catch (e) {} }
     if (this.voiceAudio) { try { this.voiceAudio.pause(); } catch (e) {} }
@@ -422,7 +426,12 @@
     var text = kind === 'word' ? entry.word + '!' : entry.say + ' untuk ' + entry.word + '!';
     var clipPath = entry.clip || null;
 
-    function finish() { if (token === self.speechToken) self._setDuck(false); }
+    function finish() {
+      if (token === self.speechToken) {
+        self._setDuck(false);
+        if (onDone) onDone();
+      }
+    }
     function speakText() {
       if (token !== self.speechToken) return;
       self._speakTts(text, finish);

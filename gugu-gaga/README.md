@@ -14,11 +14,16 @@ Only two gestures exist: **tap** and **swipe**.
 - **Tap the picture** → hear its name again (*"Apel!"*).
 - **Swipe left / right** (or use the huge arrows) → move through the alphabet, freely,
   in any order, any number of times. No scores, no timers, no wrong answers.
+- **After a letter phrase finishes speaking**, the teacher pauses ~2.5 seconds and then
+  moves to the next letter by herself — A → B → … → Z → back to A — a gentle sing-along
+  loop. Tap the letter to hear it again, swipe, open a menu, or go home at any moment
+  to take over; vowel mode always stays manual.
 - **Tap the big “Aa” button** → the **Pilih Huruf** menu shows all letters A–Z at once;
   tap any letter to jump straight to it — no need to go next-next-next.
 - **👀 Lihat Papan Huruf A–Z** (inside that menu) → a pure alphabet board: all 26 big
   letters with no object pictures; tap a letter to hear its full recorded phrase
-  while the letter itself bounces and lights up.
+  while the letter itself bounces and lights up — then the highlight steps to the
+  next tile by itself after a short pause, looping Z → A.
 
 ### Two modes from the home screen
 
