@@ -26,6 +26,35 @@
   var state = { mode: 'az', letterIdx: 0, vowelIdx: 0, started: false };
   var speakTimer = null;
 
+  /* ---------- auto-continue through the alphabet ---------- */
+  /* After a letter phrase finishes speaking, wait a gentle pause,
+     then move to the next letter (A -> B -> ... -> Z -> A) and let
+     the teacher say it. Any manual tap/swipe/button takes over:
+     it cancels the pending step, and the new phrase's ending is
+     what schedules the following one. Vowel mode never auto-steps. */
+  var AUTO_PAUSE_MS = 2500;
+  var autoTimer = null;
+  function clearAutoAdvance() {
+    if (autoTimer) { clearTimeout(autoTimer); autoTimer = null; }
+  }
+  function parentIsOpen() {
+    return typeof parentPanel !== 'undefined' && parentPanel && !parentPanel.hidden;
+  }
+  function overlaysOpen() {
+    return (azMenu && !azMenu.hidden) || (azBoard && !azBoard.hidden) || parentIsOpen();
+  }
+  function scheduleAutoAdvance(fn) {
+    clearAutoAdvance();
+    autoTimer = setTimeout(function () { autoTimer = null; fn(); }, AUTO_PAUSE_MS);
+  }
+  function lessonAutoAdvance() {
+    if (state.mode !== 'az' || lessonScreen.hidden || overlaysOpen()) return;
+    scheduleAutoAdvance(function () {
+      if (state.mode !== 'az' || lessonScreen.hidden || overlaysOpen()) return;
+      navigate(1);
+    });
+  }
+
   /* ---------- mini decor art ---------- */
 
   function miniFace(cx, cy) {
@@ -260,7 +289,11 @@
   function speakEntry(kind, delay) {
     if (speakTimer) clearTimeout(speakTimer);
     var entry = currentEntry();
-    speakTimer = setTimeout(function () { Audio.speak(entry, kind); }, delay || 0);
+    speakTimer = setTimeout(function () {
+      Audio.speak(entry, kind, function () {
+        if (kind === 'phrase') lessonAutoAdvance();
+      });
+    }, delay || 0);
   }
 
   /* ---------- decor builders ---------- */
@@ -371,6 +404,7 @@
 
   function navigate(delta) {
     Audio.ensure();
+    clearAutoAdvance();
     if (state.mode === 'az') {
       state.letterIdx = (state.letterIdx + delta + 26) % 26;
       Audio.setScene('az');
@@ -410,6 +444,7 @@
   function openAzMenu() {
     if (state.mode !== 'az') return;
     Audio.ensure();
+    clearAutoAdvance();
     buildAzMenu();
     highlightAzMenu();
     azMenu.hidden = false;
@@ -420,6 +455,7 @@
 
   function jumpToLetter(i) {
     Audio.ensure();
+    clearAutoAdvance();
     state.letterIdx = i;
     Audio.setScene('az');
     closeAzMenu();
@@ -444,34 +480,46 @@
       b.setAttribute('aria-label', 'Huruf ' + e.l + ' untuk ' + e.word);
       b.style.setProperty('--c', e.color);
       b.innerHTML = '<span class="az-upper">' + e.l + '</span><span class="az-lower">' + e.l.toLowerCase() + '</span>';
-      b.addEventListener('click', function () { boardTap(i, b); });
+      b.addEventListener('click', function () { boardTap(i); });
       azBoardGrid.appendChild(b);
     });
   }
 
-  function boardTap(i, btn) {
+  function boardTap(i) {
     Audio.ensure();
-    Array.prototype.forEach.call(azBoardGrid.children, function (b, j) {
-      b.classList.toggle('is-active', j === i);
-    });
-    restartAnim(btn, 'is-pop', 500);
+    clearAutoAdvance();
+    var btn = azBoardGrid ? azBoardGrid.children[i] : null;
+    if (azBoardGrid) {
+      Array.prototype.forEach.call(azBoardGrid.children, function (b, j) {
+        b.classList.toggle('is-active', j === i);
+      });
+    }
+    if (btn) restartAnim(btn, 'is-pop', 500);
     Audio.playSfx('pop');
     var e = LETTERS[i];
-    Audio.speak({ letter: e.l, say: e.say, word: e.word, clip: 'assets/voice/' + e.l.toLowerCase() + '.mp3' }, 'phrase');
+    Audio.speak({ letter: e.l, say: e.say, word: e.word, clip: 'assets/voice/' + e.l.toLowerCase() + '.mp3' }, 'phrase', function () {
+      if (!azBoard || azBoard.hidden || parentIsOpen()) return;
+      scheduleAutoAdvance(function () {
+        if (!azBoard || azBoard.hidden || parentIsOpen()) return;
+        boardTap((i + 1) % 26);
+      });
+    });
     if (navigator.vibrate) navigator.vibrate(10);
   }
 
   function openAzBoard() {
     Audio.ensure();
+    clearAutoAdvance();
     buildAzBoard();
     closeAzMenu();
     azBoard.hidden = false;
     Audio.playSfx('pop');
   }
 
-  function closeAzBoard() { if (azBoard) azBoard.hidden = true; }
+  function closeAzBoard() { clearAutoAdvance(); if (azBoard) azBoard.hidden = true; }
 
   function goHome() {
+    clearAutoAdvance();
     closeAzMenu();
     Audio.stopSpeech();
     lessonScreen.hidden = true;
@@ -481,6 +529,7 @@
 
   function enterMode(mode) {
     Audio.ensure();
+    clearAutoAdvance();
     Audio.resumeAll();
     state.mode = mode;
     state.started = true;
@@ -500,10 +549,11 @@
 
   function tapLetter() {
     Audio.ensure();
+    clearAutoAdvance();
     restartAnim(letterCard, 'rw-bounce');
     restartAnim(objectReact, 'rw-jump');
     Audio.playSfx('letterPop');
-    Audio.speak(currentEntry(), 'phrase');
+    speakEntry('phrase', 0);
     var c1 = centerOf(letterCard), c2 = centerOf(objectBox);
     spawnParticles(c1.x, c1.y, { count: 10, chars: ['★'], spread: 110 }, $('fxLayer'));
     spawnParticles(c2.x, c2.y, { count: 10, chars: ['♥', '★'], spread: 90 }, $('fxLayer'));
@@ -513,6 +563,7 @@
 
   function tapObject() {
     Audio.ensure();
+    clearAutoAdvance();
     restartAnim(objectReact, Math.random() < 0.5 ? 'rw-jump' : 'rw-squash');
     Audio.playSfx('pop');
     Audio.speak(currentEntry(), 'word');
@@ -610,6 +661,7 @@
   document.querySelectorAll('.vowel-btn').forEach(function (btn) {
     btn.addEventListener('click', function () {
       Audio.ensure();
+      clearAutoAdvance();
       state.vowelIdx = parseInt(btn.getAttribute('data-vowel'), 10);
       Audio.setScene(currentEntry().theme);
       Audio.playSfx('celebration');
@@ -626,7 +678,7 @@
 
   var parentBtn = $('parentBtn'), parentPanel = $('parentPanel');
   var holdTimer = null, openedByHold = false;
-  function openParent() { syncParentUI(); parentPanel.hidden = false; }
+  function openParent() { clearAutoAdvance(); syncParentUI(); parentPanel.hidden = false; }
   function closeParent() { parentPanel.hidden = true; }
   parentBtn.addEventListener('pointerdown', function (e) {
     e.preventDefault();
